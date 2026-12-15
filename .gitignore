@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+telegram_sync_report.md
+_site/
+.jekyll-cache/
+vendor/
+.bundle/
