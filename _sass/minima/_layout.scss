@@ -405,6 +405,41 @@ details.book-chapters {
   }
 }
 
+.new-on-site {
+  margin-bottom: $spacing-unit;
+  padding: calc($spacing-unit / 2) calc($spacing-unit / 1.5);
+  border: 1px solid $brand-color;
+  border-radius: 3px;
+
+  h2 {
+    font-size: $base-font-size * 1.25;
+    margin-bottom: calc($spacing-unit / 3);
+  }
+
+  .new-on-site-list {
+    list-style: none;
+    margin: 0;
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+
+  time {
+    display: inline-block;
+    min-width: 9em;
+    color: $grey-color;
+    font-size: $small-font-size;
+  }
+
+  @include media-query($on-palm) {
+    time {
+      display: block;
+      min-width: 0;
+    }
+  }
+}
+
 .filter-controls {
   display: flex;
   flex-wrap: wrap;

@@ -6,6 +6,8 @@ description: DIY - озвучка на диване, преимуществен�
 # Build settings
 theme: minima
 ---
+{% include new-on-site.html %}
+
 {% include filter-controls.html %}
 
 {% assign sections = site.data.sections.sections %}

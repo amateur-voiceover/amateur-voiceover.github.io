@@ -16,6 +16,7 @@
   title: "Название"
   author: "Автор"          # или ~ если автора нет
   url: "https://t.me/dilettante_voiceover/XXX"
+  date: 2026-12-15         # дата публикации; три самые свежие попадают в «Новое на сайте»
   type: book               # см. типы ниже
   status: complete         # только для книг: complete или in_progress
   topics: [likbez, prison] # теги из _data/topics.yml

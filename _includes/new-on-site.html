@@ -1,0 +1,21 @@
+{% comment %}
+  «Новое на сайте»: the three most recently published recordings, by their
+  `date` field (YYYY-MM-DD). Hidden until at least one recording has a date.
+{% endcomment %}
+{% assign dated = site.data.recordings.recordings | where_exp: "r", "r.date" | sort: "date" | reverse %}
+{% if dated.size > 0 %}
+{% assign months = "января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря" | split: "," %}
+<section class="new-on-site" aria-labelledby="new-on-site-title">
+  <h2 id="new-on-site-title">Новое на сайте</h2>
+  <ul class="new-on-site-list">
+    {% for entry in dated limit: 3 %}
+    {% assign page_ = site.recordings | where: "recording_id", entry.id | first %}
+    {% assign m = entry.date | date: "%-m" | plus: 0 | minus: 1 %}
+    <li>
+      <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%-d" }} {{ months[m] }} {{ entry.date | date: "%Y" }}</time>
+      <a href="{{ page_.url | default: entry.url | relative_url }}">{{ entry.title }}</a>{% if entry.author %}<span class="entry-author"> — {{ entry.author }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
