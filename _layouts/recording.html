@@ -42,6 +42,11 @@ layout: default
           <img src="{{ '/assets/apple-podcasts.svg' | relative_url }}" alt="Apple Podcasts"> Apple Podcasts
         </a>
         {% endif %}
+        {% if entry.text_url %}
+        <a href="{{ entry.text_url }}" class="platform-link text-link" target="_blank" rel="noopener"{% if entry.text_lang == "en" %} hreflang="en"{% endif %}>
+          <img src="{{ '/assets/book.svg' | relative_url }}" alt=""> {% if entry.text_lang == "en" %}Текст (англ.){% else %}Текст{% endif %}
+        </a>
+        {% endif %}
         {% if entry.url %}
         <a href="{{ entry.url }}" class="platform-link telegram-link" target="_blank" rel="noopener">
           <img src="{{ '/assets/telegram.svg' | relative_url }}" alt="Telegram"> Telegram
