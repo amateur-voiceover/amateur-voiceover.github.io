@@ -29,6 +29,10 @@ theme: minima
 plugins:
   - jekyll-feed
 
+exclude:
+  - scripts
+  - telegram_sync_report.md
+
 collections:
   recordings:
     output: true

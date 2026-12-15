@@ -1,0 +1,134 @@
+"""Pick up new audio posts from the Telegram channel.
+
+For each new post with audio it uploads the files to Internet Archive and
+updates the site's data files. The GitHub workflow then opens a pull request.
+
+Environment:
+  TG_API_ID, TG_API_HASH, TG_SESSION   Telegram account (see login.py)
+  IA_ACCESS_KEY, IA_SECRET_KEY         Internet Archive S3 keys
+  TG_CHANNEL                           channel username (default dilettante_voiceover)
+  MIN_AGE_HOURS                        leave posts younger than this for the next run (default 2)
+"""
+import argparse
+import asyncio
+import os
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_update import SiteData  # noqa: E402
+
+
+def audio_of(msg):
+    """Audio info for a message with an audio file, else None."""
+    f = msg.file
+    if not f or not (f.mime_type or "").startswith("audio/"):
+        return None
+    if getattr(msg, "voice", None):
+        return None
+    title = f.title
+    if not title:
+        title = os.path.splitext(f.name or "")[0] or None
+    return {
+        "msg_id": msg.id,
+        "title": title,
+        "performer": f.performer,
+        "duration": int(f.duration or 0),
+        "size": int(f.size or 0),
+        "ext": (f.ext or ".mp3").lower(),
+    }
+
+
+async def read_posts(client, channel, after_id, min_age):
+    """New posts, oldest first. A post is one message or one album."""
+    cutoff = datetime.now(timezone.utc) - min_age
+    posts, current, current_group = [], None, None
+    async for msg in client.iter_messages(channel, min_id=after_id, reverse=True):
+        if msg.date > cutoff:
+            break  # too fresh: the album may still be growing or being edited
+        gid = msg.grouped_id
+        if current is None or gid is None or gid != current_group:
+            current = {"msgs": [], "caption": "", "date": msg.date.isoformat()}
+            posts.append(current)
+            current_group = gid
+        current["msgs"].append(msg)
+        if msg.message:
+            current["caption"] = (current["caption"] + "\n" + msg.message).strip()
+    # Drop a trailing album that might continue past the cutoff.
+    if posts and current_group is not None and len(posts[-1]["msgs"]) < 10:
+        last = posts[-1]["msgs"][-1]
+        nxt = await client.get_messages(channel, min_id=last.id, limit=1, reverse=True)
+        if nxt and nxt[0].grouped_id == current_group:
+            posts.pop()
+    return posts
+
+
+def ia_upload(up, path, keys):
+    import internetarchive
+    kwargs = dict(access_key=keys[0], secret_key=keys[1], checksum=True,
+                  retries=10, retries_sleep=30, verbose=True)
+    if up["new_item"]:
+        kwargs["metadata"] = up["metadata"]
+    responses = internetarchive.upload(up["ia_id"], files={up["filename"]: path}, **kwargs)
+    for r in responses:
+        r.raise_for_status()
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--report", default="telegram_sync_report.md")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="read Telegram and show what would change, without downloading or uploading")
+    args = ap.parse_args()
+
+    from telethon import TelegramClient
+    from telethon.sessions import StringSession
+
+    channel = os.environ.get("TG_CHANNEL", "dilettante_voiceover")
+    min_age = timedelta(hours=float(os.environ.get("MIN_AGE_HOURS", "2")))
+    site = SiteData(args.root, channel)
+    after_id = int(site.state.get("last_message_id") or 0)
+    keys = (os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY"))
+    if not args.dry_run and not all(keys):
+        sys.exit("IA_ACCESS_KEY and IA_SECRET_KEY are required")
+
+    client = TelegramClient(StringSession(os.environ["TG_SESSION"]),
+                            int(os.environ["TG_API_ID"]), os.environ["TG_API_HASH"])
+    async with client:
+        posts = await read_posts(client, channel, after_id, min_age)
+        print(f"{len(posts)} new post(s) after #{after_id}")
+        with tempfile.TemporaryDirectory() as tmp:
+            for post in posts:
+                by_id = {m.id: m for m in post["msgs"]}
+                audios = [a for a in (audio_of(m) for m in post["msgs"]) if a]
+                if audios:
+                    post_data = {"date": post["date"], "caption": post["caption"], "audios": audios}
+                    uploads = site.plan_post(post_data)
+                    for up in uploads:
+                        msg = by_id[up["msg_id"]]
+                        print(f"#{msg.id} -> {up['ia_id']}/{up['filename']}")
+                        if args.dry_run:
+                            continue
+                        path = await client.download_media(msg, file=os.path.join(tmp, f"{msg.id}{(msg.file.ext or '.mp3')}"))
+                        ia_upload(up, path, keys)
+                        os.remove(path)
+                        if up["cover"] and msg.document and msg.document.thumbs:
+                            thumb = await client.download_media(msg, file=os.path.join(tmp, "cover.jpg"), thumb=-1)
+                            if thumb:
+                                ia_upload({**up, "filename": "cover.jpg", "new_item": False}, thumb, keys)
+                                os.remove(thumb)
+                # Advance after each post, so a failure later keeps finished work.
+                site.state["last_message_id"] = post["msgs"][-1].id
+                if not args.dry_run:
+                    site.save()
+
+    if site.report:
+        with open(args.report, "w", encoding="utf-8") as f:
+            f.write("\n".join(site.report) + "\n")
+    print("\n".join(site.report) or "Nothing new.")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -1,0 +1,3 @@
+# Last Telegram post the sync has processed. Posts after it are picked up
+# on the next run. Lower it to re-check older posts.
+last_message_id: 537

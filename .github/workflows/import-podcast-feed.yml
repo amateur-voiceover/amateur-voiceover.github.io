@@ -1,0 +1,36 @@
+name: Import old podcast feed
+
+# One-time step before moving the podcast to /podcast.xml: copies the
+# episodes of the current feed, with their original GUIDs, into
+# _data/episodes.yml and opens a pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      feed_url:
+        description: "Current podcast RSS feed URL (Spotify for Creators → Settings → Availability)"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/telegram_sync/requirements.txt
+      - name: Import
+        env:
+          FEED_URL: ${{ inputs.feed_url }}
+        run: python scripts/telegram_sync/import_feed.py "$FEED_URL" --root . | tee telegram_sync_report.md
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/open-sync-pr.sh bot/import-podcast-feed "Перенос старых эпизодов подкаста" \
+            telegram_sync_report.md "Перенос старых эпизодов подкаста в /podcast.xml"

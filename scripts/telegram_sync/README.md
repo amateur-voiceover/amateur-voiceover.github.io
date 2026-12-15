@@ -1,0 +1,47 @@
+# Автоматическая публикация из Telegram
+
+Каждые 3 часа GitHub Action [`telegram-sync`](../../.github/workflows/telegram-sync.yml):
+
+1. читает новые посты канала (после `last_message_id` из `_data/telegram_sync.yml`), пропуская посты моложе 2 часов;
+2. для каждого аудио в посте загружает файл на Internet Archive — в новый элемент `dv-<id>` или в уже существующий, если это продолжение книги; обложкой нового элемента становится миниатюра аудио;
+3. добавляет запись в `_data/recordings.yml`, страницу в `_recordings/` и эпизод в `_data/episodes.yml`, из которого собирается подкаст-фид `/podcast.xml`;
+4. открывает пулл-реквест «Новые записи из Telegram» (или дописывает в уже открытый) со списком того, что нужно проверить.
+
+После мержа сайт и подкаст обновляются сами.
+
+## Как скрипт понимает пост
+
+- Название аудио: `Автор – Произведение — глава`. Разделители: `–`, `—`, `--` или ` - ` с пробелами. Если у файла заполнен тег «исполнитель», он считается автором.
+- Если есть часть «глава», это книга в работе с главами; если нет — статья в «Прочих источниках». Это догадка, её надо проверить в PR.
+- Если произведение с таким названием уже есть на сайте, глава добавляется к нему.
+- Хэштеги превращаются в теги через `_data/telegram_hashtags.yml`. Неизвестные хэштеги перечислены в PR.
+- Текст поста без хэштегов и строки «тгк: …» становится описанием записи и эпизода.
+
+## Настройка (один раз)
+
+В репозитории: **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Секрет | Откуда |
+|---|---|
+| `TG_API_ID`, `TG_API_HASH` | https://my.telegram.org → API development tools |
+| `TG_SESSION` | `pip install telethon && python scripts/telegram_sync/login.py` на своём компьютере. Лучше войти отдельным аккаунтом, подписанным на канал: строка сессии даёт доступ к аккаунту |
+| `IA_ACCESS_KEY`, `IA_SECRET_KEY` | https://archive.org/account/s3.php под аккаунтом, которому принадлежат элементы `dv-*` |
+
+И **Settings → Actions → General → Workflow permissions**: включить «Allow GitHub Actions to create and approve pull requests».
+
+Проверка: **Actions → Telegram sync → Run workflow** с галочкой *dry run* — покажет в логе, что было бы сделано, ничего не загружая.
+
+## Переезд подкаста на свой фид
+
+1. **Actions → Import old podcast feed → Run workflow**, указать текущий RSS (Spotify for Creators → Settings → Availability). Откроется PR, который переносит все старые эпизоды с их исходными GUID в `_data/episodes.yml` и данные шоу в `_data/podcast.yml`. Смержить.
+2. Проверить https://amateur-voiceover.github.io/podcast.xml (например, в https://podba.se/validate/).
+3. В Spotify for Creators настроить 301-редирект на этот адрес по [инструкции Spotify](https://support.spotify.com/us/creators/article/switching-away-from-spotify-for-creators-with-a-301-redirect/). Spotify, Apple Podcasts и CastBox подхватят новый фид сами.
+
+Старые эпизоды в фиде ссылаются на аудио, которое хранится у Spotify. Если Spotify его когда-нибудь удалит, ссылки можно будет заменить на файлы с Internet Archive.
+
+## Тесты
+
+```bash
+pip install -r scripts/telegram_sync/requirements.txt pytest
+python -m pytest scripts/telegram_sync/tests
+```
