@@ -161,6 +161,7 @@ recordings:
   - belarus
   spotify: https://open.spotify.com/playlist/4gSBjACmA2C4Jjg3NPg7al
   ia_id: dv-glushakov-belarus
+  cover: https://archive.org/services/img/dv-glushakov-belarus
   cover: null
   chapters:
   - title: Введение
@@ -338,6 +339,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/236
 - id: carson-iron-fist
   ia_id: dv-carson-iron-fist
+  cover: https://archive.org/download/dv-carson-iron-fist/photo_2025-08-25_16-51-35.jpeg
   title: Железный кулак и тупость институций
   author: Кевин Карсон
   author_id: carson
@@ -351,6 +353,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5VBCIFR67sinElzkgUhz00
 - id: gapova--nations-classes
   ia_id: dv-gapova-gender-nation
+  cover: https://archive.org/download/dv-gapova-gender-nation/484-0.png
   title: Классы наций. Феминистская критика нациостроительства
   author: Елена Гапова
   author_id: gapova
@@ -370,6 +373,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/239
 - id: richards-orwell-humanist
   ia_id: dv-richards-orwell-humanist
+  cover: https://archive.org/download/dv-richards-orwell-humanist/boocover.png
   title: Оруэлл в семейном кругу и в среде анархистов. Оруэлл-гуманист
   author: Вернон Ричардс
   author_id: richards
@@ -382,6 +386,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2Ossx15VMbZ7nYXK6rKrhF
 - id: kunz-chapter3
   ia_id: dv-kunz-chapter3
+  cover: https://archive.org/download/dv-kunz-chapter3/images.jpeg
   title: Совесть нацистов. Глава 3. Союзники в академии. Философия Киттеля
   author: Клаудия Кунц
   author_id: kunz
@@ -395,6 +400,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5WelU8LC9Y4rctLuabL7Ry
 - id: gilligan-snyder-patriarchy
   ia_id: dv-gilligan-snyder-patriarchy
+  cover: https://archive.org/download/dv-gilligan-snyder-patriarchy/484-0.png
   title: Почему патриархат всё ещё существует?
   author: Кэрол Гиллиган, Наоми Снайдер
   author_id:
@@ -416,6 +422,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/74
 - id: borovoy-anarchism
   ia_id: dv-borovoy-anarchism
+  cover: https://archive.org/download/dv-borovoy-anarchism/a-a-aleksej-alekseevich-borovoj-anarhizm-1.jpg
   title: Анархизм
   author: Алексей Боровой
   author_id: borovoy
@@ -431,6 +438,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/535
 - id: bookchin-future-revolution
   ia_id: dv-bookchin-future-revolution
+  cover: https://archive.org/download/dv-bookchin-future-revolution/The-Next-Revolution_Cover.jpg
   title: Будущая Революция
   author: Мюррей Букчин
   author_id: bookchin
@@ -447,6 +455,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/534
 - id: scott-art-of-not-being-governed
   ia_id: dv-scott-art-of-not-being-governed
+  cover: https://archive.org/download/dv-scott-art-of-not-being-governed/d-s-djejms-skott-iskusstvo-byt-nepodvlastnym-1.jpg
   title: Искусство быть неподвластным
   author: Джеймс Скотт
   author_id: scott
@@ -465,6 +474,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/537
 - id: torres-making-a-killing
   ia_id: dv-torres-making-a-killing
+  cover: https://archive.org/download/dv-torres-making-a-killing/Sovershaja-ubijstvo-oblozhka.jpg
   title: Совершая убийство, или Политическая экономия прав животных
   author: Боб Торрес
   author_id: torres
@@ -481,6 +491,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/238
 - id: astashin-journey
   ia_id: dv-astashin-journey
+  cover: https://archive.org/download/dv-astashin-journey/Astashin_cover.png
   title: Путешествие по местам лишения
   author: Иван Асташин
   author_id: astashin
@@ -510,6 +521,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/430
 - id: falkovski-xinjiang
   ia_id: dv-falkovski-xinjiang
+  cover: https://archive.org/download/dv-falkovski-xinjiang/cover.jpg
   title: По следам Бурхана Шахиди или Синьцзян 50 лет спустя
   author: Илья Фальковский
   author_id: falkovsky
@@ -525,6 +537,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/347
 - id: bey-taz
   ia_id: dv-bey-taz
+  cover: https://archive.org/download/dv-bey-taz/6736734192.png
   title: Временные автономные зоны
   author: Хаким Бей (Питер Лэмборн Уилсон)
   author_id: hakim-bey
@@ -1561,6 +1574,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4gEGdArIp7l9Zy2z1duJXt
 - id: ukrainka-nadiia
   ia_id: dv-ukrainka-nadiia
+  cover: https://archive.org/services/img/dv-ukrainka-nadiia
   title: Надія
   author: Леся Украинка
   author_id: ukrainka
@@ -1571,6 +1585,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3nXtpSosfJ2NgLmqJqbEV7
 - id: nefor-manuscripts
   ia_id: dv-nefor-manuscripts
+  cover: https://archive.org/download/dv-nefor-manuscripts/Nefer_poem_KBC_off80_final.jpeg
   title: Рукописи из шкатулки
   author: Саша «Нефор»
   author_id: nefor
@@ -1581,6 +1596,7 @@ recordings:
   spotify: https://open.spotify.com/episode/7oQwAETVMcaR9fB8GB5p6A
 - id: george-zapatista-tale
   ia_id: dv-george-zapatista-tale
+  cover: https://archive.org/services/img/dv-george-zapatista-tale
   title: 'Сапатистская сказка: история других'
   author: Либертарий Джордж
   author_id: libertariy-george
@@ -1591,6 +1607,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0Ph9cMGOI0fVOYSTtRIeQM
 - id: cortazar-occupied-house
   ia_id: dv-cortazar-occupied-house
+  cover: https://archive.org/download/dv-cortazar-occupied-house/1786_2.jpeg
   title: Захваченный дом
   author: Хулио Кортасар
   author_id: cortazar
@@ -1601,6 +1618,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0mjKe1cTij9XmwpFICtE3u
 - id: gordins-why
   ia_id: dv-gordins-why
+  cover: https://archive.org/download/dv-gordins-why/55445562.jpg
   title: Почему?
   author: Братья Гордины
   author_id: gordiny
@@ -1611,6 +1629,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3OkHx0ZJpurUHcGpZboB3G
 - id: agamalova-poems
   ia_id: dv-agamalova-poems
+  cover: https://archive.org/download/dv-agamalova-poems/agamalova.jpg
   title: Избранные стихотворения
   author: Лолита Агамалова
   author_id: agamalova
@@ -1622,6 +1641,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6Oc2T5RRzIFJVMBk5zlcDf
 - id: lesbian-poetry
   ia_id: dv-lesbian-poetry
+  cover: https://archive.org/services/img/dv-lesbian-poetry
   title: Лесбийская поэзия
   author: Сапфо, София Парнок, Одри Лорд, Джун Джордан
   author_id:
@@ -1638,6 +1658,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/2ctRRzWQ9Owt7SaWKWq0q7
 - id: poetry-collection
   ia_id: dv-poetry-collection
+  cover: https://archive.org/download/dv-poetry-collection/16410.png
   title: Поэзия последнего времени. Хроника
   author: null
   hasChapters: true
@@ -1648,6 +1669,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/2zfKSqyj4d7sypg5JP32O2
 - id: makhno-first-order
   ia_id: dv-makhno-first-order
+  cover: https://archive.org/download/dv-makhno-first-order/nestor-mahno.jpg
   title: Первый приказ Нестора Махно
   author: Нестор Махно
   author_id: makhno
@@ -1660,6 +1682,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6RX1yZfqgOm8LwHmqQmA0C
 - id: ivanova-autobiography
   ia_id: dv-ivanova-autobiography
+  cover: https://archive.org/download/dv-ivanova-autobiography/Ivanova_s2.jpg
   title: Автобиография
   author: С.А. Иванова-Борейшо
   author_id: ivanova-boreysho
@@ -1672,6 +1695,7 @@ recordings:
   spotify: https://open.spotify.com/episode/60myYkUYW5rV2FT6AIQb6L
 - id: ivanova-first-printing
   ia_id: dv-ivanova-first-printing
+  cover: https://archive.org/download/dv-ivanova-first-printing/typography.png
   title: Первая типография народной воли
   author: С.А. Иванова-Борейшо
   author_id: ivanova-boreysho
@@ -1683,6 +1707,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5ONmIyHFvLG1fFyNYwtk2U
 - id: borovoy-anarchist-manifesto
   ia_id: dv-borovoy-anarchist-manifesto
+  cover: https://archive.org/services/img/dv-borovoy-anarchist-manifesto
   title: Анархический манифест
   author: Алексей Боровой
   author_id: borovoy
