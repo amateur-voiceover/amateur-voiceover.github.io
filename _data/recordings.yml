@@ -161,8 +161,7 @@ recordings:
   - belarus
   spotify: https://open.spotify.com/playlist/4gSBjACmA2C4Jjg3NPg7al
   ia_id: dv-glushakov-belarus
-  cover: https://archive.org/services/img/dv-glushakov-belarus
-  cover: null
+  cover: https://archive.org/download/dv-glushakov-belarus/%D0%93%D0%BB%D1%83%D1%88%D0%B0%D0%BA%D0%BE%D0%B2.-%D0%A0%D0%B5%D0%B2%D0%BE%D0%BB%D1%8E%D1%86%D0%B8%D1%8F-%D1%83%D0%BC%D0%B5%D1%80%D0%BB%D0%B0-3975432123.jpg
   chapters:
   - title: Введение
     url: https://t.me/dilettante_voiceover/264
@@ -660,6 +659,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4ZerTuxVmSPKKRolh45q7x
 - id: de-cleyre-paris-commune-akrateia
   ia_id: dv-de-cleyre-paris-commune-akrateia
+  cover: https://archive.org/download/dv-de-cleyre-paris-commune-akrateia/cover.jpg
   title: Парижская коммуна (из записей Вольтерины де Клер)
   author: Вольтерина де Клер
   author_id: de-cleyre
@@ -904,6 +904,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5ILeQDEOcSD3HLuE3ss3zA
 - id: anarchism-japan
   ia_id: dv-anarchism-japan
+  cover: https://archive.org/download/dv-anarchism-japan/boocover.png
   title: Анархизм в Японии (о Фумико Канеко, Ито Ноэ, Кано Суга)
   author: null
   url: https://t.me/dilettante_voiceover/71
@@ -1084,6 +1085,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0tJV6Bcfs1ovZ0ik7PAgvP
 - id: nechaev-catechism
   ia_id: dv-nechaev-catechism
+  cover: https://archive.org/download/dv-nechaev-catechism/cover.jpg
   title: Катехизис революционера
   author: Сергей Нечаев
   author_id: nechaev
@@ -1109,6 +1111,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3G6PJXQWA8mHLydes7qSHY
 - id: libertad-recruits
   ia_id: dv-libertad-recruits
+  cover: https://archive.org/download/dv-libertad-recruits/cover.jpg
   title: Новобранцам
   author: Альбер Либертад
   author_id: libertad
@@ -1121,6 +1124,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2AC3wCRrSgHw9dStxmqBdV
 - id: thoreau-civil-disobedience
   ia_id: dv-thoreau-civil-disobedience
+  cover: https://archive.org/download/dv-thoreau-civil-disobedience/cover.jpg
   title: О гражданском неповиновении
   author: Генри Торо
   author_id: thoreau
@@ -1163,6 +1167,7 @@ recordings:
   spotify: https://open.spotify.com/episode/7i5Tys9vOEMLuWbaAhezMc
 - id: labadie-study
   ia_id: dv-labadie-study
+  cover: https://archive.org/download/dv-labadie-study/cover.jpg
   title: Учиться? Чего ради?
   author: Лоуренс Лабади
   author_id: labadie
@@ -1176,6 +1181,7 @@ recordings:
   spotify: https://open.spotify.com/episode/18Gy7AN9Qe48F4vA3A1akY
 - id: labadie-war
   ia_id: dv-labadie-war
+  cover: https://archive.org/download/dv-labadie-war/cover.jpg
   title: Война, война и ещё раз война
   author: Лоуренс Лабади
   author_id: labadie
@@ -1229,6 +1235,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4FZOC3CpdqT4dW5PVmHmBg
 - id: malatesta-anarchy-order
   ia_id: dv-malatesta-anarchy-order
+  cover: https://archive.org/download/dv-malatesta-anarchy-order/cover.jpg
   title: Анархия и порядок
   author: Эррико Малатеста
   author_id: malatesta
@@ -1280,6 +1287,7 @@ recordings:
   spotify: null
 - id: de-cleyre-paris-commune-other
   ia_id: dv-de-cleyre-paris-commune-other
+  cover: https://archive.org/download/dv-de-cleyre-paris-commune-other/cover.jpg
   title: Парижская коммуна
   author: Вольтарина Де Клер
   author_id: de-cleyre
@@ -1330,6 +1338,7 @@ recordings:
   spotify: https://open.spotify.com/episode/104Hud0NK7DtYGTiQo4kbN
 - id: nettlau-anarchists-war
   ia_id: dv-nettlau-anarchists-war
+  cover: https://archive.org/download/dv-nettlau-anarchists-war/cover.jpg
   title: Что должны делать анархисты в случае войны
   author: Макс Неттлау
   author_id: nettlau
@@ -1342,6 +1351,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3U85DZUccaDBoYW0Yj047g
 - id: kropotkin-satisfaction-for-all
   ia_id: dv-kropotkin-satisfaction-for-all
+  cover: https://archive.org/download/dv-kropotkin-satisfaction-for-all/cover.jpg
   title: Довольство для всех
   author: П.А. Кропоткин
   author_id: kropotkin
@@ -1354,6 +1364,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3p5NZjRjlmbC3x8XhMH4Xe
 - id: kropotkin-political-rights
   ia_id: dv-kropotkin-political-rights
+  cover: https://archive.org/download/dv-kropotkin-political-rights/cover.jpg
   title: Политические права
   author: П.А. Кропоткин
   author_id: kropotkin
@@ -1365,6 +1376,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4lNNgvb8Ij02knG5Je0rAi
 - id: kropotkin-antimilitarism
   ia_id: dv-kropotkin-antimilitarism
+  cover: https://archive.org/download/dv-kropotkin-antimilitarism/cover.jpg
   title: Антимилитаризм. Был ли он ясно понят?
   author: П.А. Кропоткин
   author_id: kropotkin
@@ -1377,6 +1389,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3HqmTqYTeIxgRWHUp2DdBX
 - id: kropotkin-our-riches
   ia_id: dv-kropotkin-our-riches
+  cover: https://archive.org/download/dv-kropotkin-our-riches/cover.jpg
   title: Наши богатства
   author: П.А. Кропоткин
   author_id: kropotkin
@@ -1389,6 +1402,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4EOqFm852MXXpbYS9fnh8d
 - id: goldman-child-enemies
   ia_id: dv-goldman-child-enemies
+  cover: https://archive.org/download/dv-goldman-child-enemies/cover.jpg
   title: Ребенок и его враги
   author: Эмма Гольдман
   author_id: goldman
@@ -1402,6 +1416,7 @@ recordings:
   spotify: https://open.spotify.com/episode/72jyjqLo61MVIwztWwVsQv
 - id: volin-red-fascism
   ia_id: dv-volin-red-fascism
+  cover: https://archive.org/download/dv-volin-red-fascism/cover.jpg
   title: Красный фашизм
   author: Всеволод Волин
   author_id: volin
@@ -1429,6 +1444,7 @@ recordings:
   spotify: https://open.spotify.com/episode/55J7ArN4OMojnmKXsrLpOo
 - id: guillaume-federalism
   ia_id: dv-guillaume-federalism
+  cover: https://archive.org/download/dv-guillaume-federalism/cover.jpg
   title: Федерализм
   author: Джеймс Гильом
   author_id: guillaume
@@ -1533,6 +1549,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6ip3vvHxPuGDnWgSNpNJtz
 - id: reclus-homeland-humanity
   ia_id: dv-reclus-homeland-humanity
+  cover: https://archive.org/download/dv-reclus-homeland-humanity/cover.jpg
   title: Родина и человечество
   author: Элизе Реклю
   author_id: reclus
@@ -1544,6 +1561,7 @@ recordings:
   spotify: https://open.spotify.com/episode/23dLtHwH5Lgykc21ZNk3I8
 - id: labadie-what-is-man
   ia_id: dv-labadie-what-is-man
+  cover: https://archive.org/download/dv-labadie-what-is-man/cover.jpg
   title: Что такое человек и весь мир театр
   author: Лоуренс Лабади
   author_id: labadie
@@ -1556,6 +1574,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3yQkaZy4yAxJwCmX93eZWJ
 - id: labadie-infantile-radicalism
   ia_id: dv-labadie-infantile-radicalism
+  cover: https://archive.org/download/dv-labadie-infantile-radicalism/Laurance_Labadie.jpg
   title: Инфантильный радикализм
   author: Лоуренс Лабади
   author_id: labadie
@@ -1568,6 +1587,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0qQbpPKvKGPCNIDWTrX9jx
 - id: anon-security-culture-recipe
   ia_id: dv-anon-security-culture-recipe
+  cover: https://archive.org/download/dv-anon-security-culture-recipe/c-c-confidence-courage-connection-trust-ru-1.png
   title: Уверенность. Отвага. Родство. Доверие. Рецепт культуры безопасности
   author: Аноним
   url: https://t.me/dilettante_voiceover/486
@@ -1579,6 +1599,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0G2wrWPtKnhsJLPBCR1qZU
 - id: kropotkin-are-we-good-enough
   ia_id: dv-kropotkin-are-we-good-enough
+  cover: https://archive.org/download/dv-kropotkin-are-we-good-enough/Kropotkin.jpg
   title: Достаточно ли мы хороши
   author: Пётр Кропоткин
   author_id: kropotkin
@@ -1590,6 +1611,7 @@ recordings:
   spotify: https://open.spotify.com/episode/26nMiZas0GRyWhtBtmQncy
 - id: markelov-red-book-antifa
   ia_id: dv-markelov-red-book-antifa
+  cover: https://archive.org/download/dv-markelov-red-book-antifa/7584640471.jpg
   title: Красная книга антифа
   author: Станислав Маркелов
   author_id: markelov
@@ -1617,6 +1639,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1NLgkFbTSNfQsZI6G0MVKC
 - id: kanavalchik-belarus-anarchism-history
   ia_id: dv-kanavalchik-belarus-anarchism-history
+  cover: https://archive.org/download/dv-kanavalchik-belarus-anarchism-history/image190-1160x653.png
   title: История анархического движения Беларуси в первые 10 лет после развала СССР
     (1992-2002 годы)
   author: Павлюк Коновальчик
