@@ -9,6 +9,16 @@ import unicodedata
 # en dash, em dash, "--", or a spaced hyphen. A hyphen without spaces is
 # part of a word ("кур-вне-клеток") and is not a separator.
 _SEP = re.compile(r"\s*(?:—|–|--)\s*|\s+-\s+")
+_SEP_STRICT = re.compile(r"\s*(?:—|–|--)\s*")  # when the author is tagged separately
+
+# "Работа. Глава 3, ч.1", "Путешествие по местам лишения Глава 10"
+_CHAPTER = re.compile(
+    r"^(?P<work>.+?)[\s.,:;]+(?P<part>(?:глава|гл\.|часть|ч\.|chapter|эссе)\s*\d.*)$",
+    re.IGNORECASE)
+# "1. Предисловие переводчика": a chapter with no work title.
+_NUMBERED = re.compile(r"^\d+[.)]\s+\S")
+# Performer tags that name the collective, not the author.
+CHANNEL_NAMES = {"дилетантская озвучка"}
 
 _FOOTER = re.compile(r"^\s*тгк\s*:.*$", re.IGNORECASE | re.MULTILINE)
 _HASHTAG = re.compile(r"#([\w]+)", re.UNICODE)
@@ -32,23 +42,38 @@ def split_audio_title(raw, performer=None):
     """
     raw = (raw or "").strip()
     raw = re.sub(r"\.(mp3|m4a|ogg|opus|wav|flac)$", "", raw, flags=re.IGNORECASE)
-    pieces = [p.strip() for p in _SEP.split(raw) if p and p.strip()]
-    performer = (performer or "").strip() or None
+    performer = (performer or "").strip(" .,;") or None
+    if performer and normalize(performer) in CHANNEL_NAMES:
+        performer = None
+    sep = _SEP_STRICT if performer else _SEP
+    pieces = [p.strip() for p in sep.split(raw) if p and p.strip()]
 
     if performer:
         if pieces and normalize(pieces[0]) == normalize(performer):
             pieces = pieces[1:]
-        work = pieces[0] if pieces else None
-        part = " — ".join(pieces[1:]) or None
-        return performer, work, part
+        author, work, part = performer, pieces[0] if pieces else None, " — ".join(pieces[1:]) or None
+    elif len(pieces) >= 3:
+        author, work, part = pieces[0], pieces[1], " — ".join(pieces[2:])
+    elif len(pieces) == 2:
+        author, work, part = pieces[0], pieces[1], None
+    elif len(pieces) == 1:
+        author, work, part = None, pieces[0], None
+    else:
+        return None, None, None
 
-    if len(pieces) >= 3:
-        return pieces[0], pieces[1], " — ".join(pieces[2:])
-    if len(pieces) == 2:
-        return pieces[0], pieces[1], None
-    if len(pieces) == 1:
-        return None, pieces[0], None
-    return None, None, None
+    if work and not part:
+        m = _CHAPTER.match(work)
+        if m:
+            work, part = m.group("work").strip(" .,"), m.group("part").strip()
+        elif _NUMBERED.match(work):
+            work, part = None, work
+    return author, work, part
+
+
+def quoted_title(text):
+    """First quoted name in a caption, e.g. «Освобождение от школ»."""
+    m = re.search(r"«([^»]{3,120})»|“([^”]{3,120})”|\"([^\"]{3,120})\"", text or "")
+    return next((g for g in m.groups() if g), None) if m else None
 
 
 def clean_caption(text):

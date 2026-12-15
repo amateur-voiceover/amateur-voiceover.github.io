@@ -12,6 +12,7 @@ Environment:
   MIN_AGE_HOURS                        leave posts younger than this for the next run (default 2)
 """
 import argparse
+import json
 import asyncio
 import os
 import sys
@@ -129,6 +130,14 @@ async def main():
             for post in posts:
                 by_id = {m.id: m for m in post["msgs"]}
                 audios = [a for a in (audio_of(m) for m in post["msgs"]) if a]
+                if args.dry_run:
+                    for m in post["msgs"]:
+                        f = m.file
+                        print("RAW", json.dumps({
+                            "id": m.id, "group": m.grouped_id, "mime": f and f.mime_type,
+                            "title": f and f.title, "performer": f and f.performer,
+                            "name": f and f.name, "caption": (m.message or "")[:200],
+                        }, ensure_ascii=False))
                 if audios:
                     post_data = {"date": post["date"], "caption": post["caption"], "audios": audios}
                     uploads = site.plan_post(post_data)
