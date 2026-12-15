@@ -217,7 +217,7 @@ class SiteData:
                         "creator": rec.get("author") or "Дилетантская озвучка",
                         "description": description or rec["title"],
                         "mediatype": "audio",
-                        "collection": "folksoundomy_audiobooks",  # where the dv-* items live
+                        "collection": "opensource_audio",  # where the dv-* items live (community audio)
                         "language": "rus",
                         "licenseurl": "http://unlicense.org/",
                         "source": first_url,
