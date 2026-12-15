@@ -203,3 +203,28 @@ def test_backfill_dates_fills_only_missing(tmp_path):
     changed = apply_dates(recs, {"a": datetime.date(2021, 5, 6)})
     assert changed == ["a"]
     assert str(recs[0]["date"]) == "2021-05-06" and recs[1]["date"] == "2020-01-01"
+
+
+def test_site_only_mode_then_backfill(tmp_path):
+    site = site_copy(tmp_path)
+    post = {"date": "2026-12-08T07:14:00+00:00", "caption": "эссе",
+            "audios": [{**audio(586, "О надежде на освобождение животных"), "performer": "Kenneth Diao"}]}
+    chapter = {"date": "2026-10-01T00:00:00+00:00", "caption": "",
+               "audios": [{**audio(559, "Путешествие по местам лишения Глава 10"),
+                           "performer": "Дилетантская Озвучка"}]}
+    episodes_before = len(site.episodes["episodes"])
+    assert site.plan_post(post, skip_ia=True) == []
+    assert site.plan_post(chapter, skip_ia=True) == []
+    rec = site.recs[0]
+    assert rec["ia_id"] is None and rec["url"].endswith("/586")
+    assert len(site.episodes["episodes"]) == episodes_before
+
+    # Later, with Internet Archive back: the same posts upload their audio.
+    ups = site.plan_post(post)
+    assert len(site.recs) and site.recs[0]["id"] == rec["id"]
+    assert ups[0]["new_item"] and ups[0]["ia_id"] == f"dv-{rec['id']}"
+    ups = site.plan_post(chapter)
+    assert ups[0]["ia_id"] == "dv-astashin-journey"
+    journey = next(r for r in site.recs if r["id"] == "astashin-journey")
+    assert sum(c["url"].endswith("/559") for c in journey["chapters"]) == 1
+    assert len(site.episodes["episodes"]) == episodes_before + 2

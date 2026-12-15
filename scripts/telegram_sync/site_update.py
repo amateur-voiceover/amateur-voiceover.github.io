@@ -90,8 +90,12 @@ class SiteData:
                 unknown.append("#" + tag)
         return topics, unknown
 
-    def plan_post(self, post):
+    def plan_post(self, post, skip_ia=False):
         """Update the in-memory data for one post.
+
+        With skip_ia the site gets the entry and its Telegram links only: no
+        Internet Archive item, no podcast episode. A later run without skip_ia
+        over the same posts adds those.
 
         Returns uploads: dicts with msg_id, ia_id, filename, new_item,
         metadata, and cover (True when the item needs the audio thumbnail
@@ -142,7 +146,7 @@ class SiteData:
                 rec.update({
                     "topics": topics,
                     "spotify": None,
-                    "ia_id": f"dv-{rid}",
+                    "ia_id": None if skip_ia else f"dv-{rid}",
                     "cover": None,
                 })
                 if description:
@@ -163,14 +167,15 @@ class SiteData:
                 if any(a.get("work_guessed") for a, _ in items):
                     checks.append("в названиях файлов нет названия произведения, оно взято из текста поста")
                 headline = f"**Новая запись** «{work}»" + (f" — {author}" if author else "")
-            elif "chapters" not in rec and not any(part for _, part in items):
+            elif ("chapters" not in rec and not any(part for _, part in items)
+                  and rec.get("url") != first_url):
                 # The same single recording again: a re-post, not new content.
                 self.report.append(
                     f"- **Уже на сайте**, пропущено: «{rec['title']}» (`{rec['id']}`), "
                     + ", ".join(f"[пост]({self.post_url(a['msg_id'])})" for a, _ in items))
                 continue
             else:
-                new_item = not rec.get("ia_id")
+                new_item = not rec.get("ia_id") and not skip_ia
                 if new_item:
                     rec["ia_id"] = f"dv-{rec['id']}"
                 for t in topics:
@@ -185,6 +190,8 @@ class SiteData:
                     rec.setdefault("chapters", [])
                     if not any(c.get("url") == url for c in rec["chapters"]):
                         rec["chapters"].append({"title": part or work, "url": url})
+                if skip_ia:
+                    continue
                 filename = ia_filename(audio["msg_id"], audio.get("title"), audio.get("ext"))
                 uploads.append({
                     "msg_id": audio["msg_id"],
@@ -197,7 +204,7 @@ class SiteData:
                         "creator": rec.get("author") or "Дилетантская озвучка",
                         "description": description or rec["title"],
                         "mediatype": "audio",
-                        "collection": "opensource_audio",
+                        "collection": "folksoundomy_audiobooks",  # where the dv-* items live
                         "language": "rus",
                         "licenseurl": "http://unlicense.org/",
                         "source": first_url,
