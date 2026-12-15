@@ -113,8 +113,18 @@ async def main():
     min_age = timedelta(hours=float(os.environ.get("MIN_AGE_HOURS", "2")))
     site = SiteData(args.root, channel)
     after_id = int(site.state.get("last_message_id") or 0)
+    # ia_paused: true in _data/telegram_sync.yml syncs the site only (for when
+    # Internet Archive refuses uploads). Once it is set back to false, the next
+    # run goes over the posts synced meanwhile again and uploads their audio.
+    skip_ia = bool(site.state.get("ia_paused"))
+    if skip_ia:
+        site.state.setdefault("ia_backfill_from", after_id)
+        print("Internet Archive paused: syncing the site only")
+    elif site.state.get("ia_backfill_from") is not None:
+        after_id = min(after_id, int(site.state.pop("ia_backfill_from")))
+        print(f"Uploading audio of posts synced while Internet Archive was paused, from #{after_id}")
     keys = (os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY"))
-    if not args.dry_run and not all(keys):
+    if not args.dry_run and not skip_ia and not all(keys):
         sys.exit("IA_ACCESS_KEY and IA_SECRET_KEY are required")
 
     bot_token = os.environ.get("TG_BOT_TOKEN")
@@ -140,7 +150,7 @@ async def main():
                         }, ensure_ascii=False))
                 if audios:
                     post_data = {"date": post["date"], "caption": post["caption"], "audios": audios}
-                    uploads = site.plan_post(post_data)
+                    uploads = site.plan_post(post_data, skip_ia=skip_ia)
                     for up in uploads:
                         msg = by_id[up["msg_id"]]
                         print(f"#{msg.id} -> {up['ia_id']}/{up['filename']}")
@@ -159,6 +169,10 @@ async def main():
                 if not args.dry_run:
                     site.save()
 
+    if site.report and skip_ia:
+        site.report.insert(0, "_Internet Archive на паузе (`ia_paused` в `_data/telegram_sync.yml`): "
+                              "в этих записях пока только ссылки на Telegram, без плеера и подкаста. "
+                              "Аудио загрузится, когда паузу снимут._\n")
     if site.report:
         with open(args.report, "w", encoding="utf-8") as f:
             f.write("\n".join(site.report) + "\n")
