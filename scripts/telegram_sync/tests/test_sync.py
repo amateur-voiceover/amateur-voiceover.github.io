@@ -53,6 +53,7 @@ def audio(msg_id, title, size=1000, duration=60):
 
 def test_album_of_book_chapters(tmp_path):
     site = site_copy(tmp_path)
+    episodes_before = len(site.episodes["episodes"])
     ups = site.plan_post({
         "date": "2026-12-15T09:00:00+00:00",
         "caption": "привет!\n\n#либератная_педагогика\n\nтгк: дилетантская озвучка",
@@ -68,7 +69,7 @@ def test_album_of_book_chapters(tmp_path):
     assert [u["new_item"] for u in ups] == [True, False]
     assert {u["ia_id"] for u in ups} == {"dv-illich-osvobozhdenie-ot-shkol"}
     assert ups[0]["cover"] and not ups[1]["cover"]
-    assert len(site.episodes["episodes"]) == 2
+    assert len(site.episodes["episodes"]) == episodes_before + 2
 
     # The next chapter in a later post joins the same recording.
     ups = site.plan_post({

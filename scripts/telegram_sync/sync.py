@@ -4,7 +4,9 @@ For each new post with audio it uploads the files to Internet Archive and
 updates the site's data files. The GitHub workflow then opens a pull request.
 
 Environment:
-  TG_API_ID, TG_API_HASH, TG_SESSION   Telegram account (see login.py)
+  TG_API_ID, TG_API_HASH               app credentials from my.telegram.org
+  TG_BOT_TOKEN                         a bot that is an admin of the channel, or
+  TG_SESSION                           a Telegram account session (see login.py)
   IA_ACCESS_KEY, IA_SECRET_KEY         Internet Archive S3 keys
   TG_CHANNEL                           channel username (default dilettante_voiceover)
   MIN_AGE_HOURS                        leave posts younger than this for the next run (default 2)
@@ -40,11 +42,31 @@ def audio_of(msg):
     }
 
 
-async def read_posts(client, channel, after_id, min_age):
+async def new_messages(client, channel, after_id, bot):
+    """Messages after after_id, oldest first.
+
+    Bots may not read channel history, but they may fetch messages by id,
+    so a bot walks the ids upward until it finds a stretch with no messages.
+    """
+    if not bot:
+        async for msg in client.iter_messages(channel, min_id=after_id, reverse=True):
+            yield msg
+        return
+    batch, next_id, empty = 50, after_id + 1, 0
+    while empty < 3:  # 150 ids in a row without a message: we're past the end
+        ids = list(range(next_id, next_id + batch))
+        found = [m for m in await client.get_messages(channel, ids=ids) if m]
+        empty = 0 if found else empty + 1
+        for msg in found:
+            yield msg
+        next_id += batch
+
+
+async def read_posts(client, channel, after_id, min_age, bot=False):
     """New posts, oldest first. A post is one message or one album."""
     cutoff = datetime.now(timezone.utc) - min_age
     posts, current, current_group = [], None, None
-    async for msg in client.iter_messages(channel, min_id=after_id, reverse=True):
+    async for msg in new_messages(client, channel, after_id, bot):
         if msg.date > cutoff:
             break  # too fresh: the album may still be growing or being edited
         gid = msg.grouped_id
@@ -58,8 +80,8 @@ async def read_posts(client, channel, after_id, min_age):
     # Drop a trailing album that might continue past the cutoff.
     if posts and current_group is not None and len(posts[-1]["msgs"]) < 10:
         last = posts[-1]["msgs"][-1]
-        nxt = await client.get_messages(channel, min_id=last.id, limit=1, reverse=True)
-        if nxt and nxt[0].grouped_id == current_group:
+        nxt = await client.get_messages(channel, ids=last.id + 1)
+        if nxt and nxt.grouped_id == current_group:
             posts.pop()
     return posts
 
@@ -94,10 +116,14 @@ async def main():
     if not args.dry_run and not all(keys):
         sys.exit("IA_ACCESS_KEY and IA_SECRET_KEY are required")
 
-    client = TelegramClient(StringSession(os.environ["TG_SESSION"]),
+    bot_token = os.environ.get("TG_BOT_TOKEN")
+    client = TelegramClient(StringSession(os.environ.get("TG_SESSION") or ""),
                             int(os.environ["TG_API_ID"]), os.environ["TG_API_HASH"])
+    await client.start(bot_token=bot_token) if bot_token else await client.connect()
+    if not bot_token and not await client.is_user_authorized():
+        sys.exit("TG_SESSION is not a valid login; set TG_BOT_TOKEN or redo login.py")
     async with client:
-        posts = await read_posts(client, channel, after_id, min_age)
+        posts = await read_posts(client, channel, after_id, min_age, bot=bool(bot_token))
         print(f"{len(posts)} new post(s) after #{after_id}")
         with tempfile.TemporaryDirectory() as tmp:
             for post in posts:
