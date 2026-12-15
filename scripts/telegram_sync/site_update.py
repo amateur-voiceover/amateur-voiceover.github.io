@@ -38,7 +38,7 @@ def dump_yaml(path, data):
 
 def ia_filename(msg_id, title, ext):
     safe = re.sub(r"[^\w\s\-.,()]+", "", title or "", flags=re.UNICODE)
-    safe = re.sub(r"\s+", " ", safe).strip()[:120] or "audio"
+    safe = re.sub(r"\s+", " ", safe).strip(" .")[:120] or "audio"
     return f"{msg_id:05d} {safe}{ext or '.mp3'}"
 
 
