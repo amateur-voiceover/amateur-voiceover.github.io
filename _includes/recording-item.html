@@ -1,6 +1,6 @@
 {% assign entry = include.entry %}
 {% assign book_page = site.recordings | where: "recording_id", entry.id | first %}
-<li data-type="{{ entry.type }}" data-author="{{ entry.author }}" data-source="{{ entry.source }}" data-status="{{ entry.status }}" data-topics="{{ entry.topics | join: ' ' }}">
+<li data-type="{{ entry.type }}" data-title="{{ entry.title | escape }}" data-author="{{ entry.author | escape }}" data-source="{{ entry.source }}" data-status="{{ entry.status }}" data-topics="{{ entry.topics | join: ' ' }}">
 
   <div class="entry-icons">
     {% if entry.spotify %}<a href="{{ entry.spotify }}" class="icon-link spotify-icon-link" target="_blank" rel="noopener" title="Слушать на Spotify"><img src="{{ '/assets/spotify.svg' | relative_url }}" alt="Spotify" class="entry-icon"></a>{% endif %}

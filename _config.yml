@@ -19,10 +19,12 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Дилетантская озвучка
+lang: ru
+locale: ru_RU
 # email: your-email@example.com
 description: DIY — озвучка на диване, преимущественно работ, связанных с анархизмом
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://amateur-voiceover.github.io/" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://amateur-voiceover.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Build settings
 theme: minima
