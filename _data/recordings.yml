@@ -33,9 +33,9 @@ recordings:
   author_id: null
   url: https://t.me/dilettante_voiceover/589
   date: 2026-11-30
-  type: book
-  status: in_progress
-  topics: &id001 []
+  type: book_excerpt
+  status: null
+  topics: []
   spotify: null
   ia_id: null
   cover: null
@@ -48,16 +48,15 @@ recordings:
   chapters:
   - title: Фокус
     url: https://t.me/dilettante_voiceover/589
-- id: ebbot-flatlandiya-ob-uchenii-nashikh
-  title: Флатландия. Об учении наших жрецов.
+- id: ebbot-flatlandiya
+  title: Флатландия
   author: Эдвин Э. Эббот
   author_id: null
   url: https://t.me/dilettante_voiceover/588
   date: 2026-11-30
-  type: article
+  type: book_excerpt
   status: null
-  source: Прочие источники
-  topics: *id001
+  topics: []
   spotify: null
   ia_id: null
   cover: null
@@ -66,14 +65,18 @@ recordings:
     — об ограниченности и относительности. Но внезапно — это еще и яркая карикатуры
     общества в разные эпохи (в разных романах). Вашему вниманию озвучены только небольшие,
     но многозначительные отрывки. Ни слова больше — только звук!
+  hasChapters: true
+  chapters:
+  - title: Об учении наших жрецов
+    url: https://t.me/dilettante_voiceover/588
 - id: mishel-vospominaniya
   title: Воспоминания
   author: Луиза Мишель
   author_id: null
   url: https://t.me/dilettante_voiceover/587
   date: 2026-11-22
-  type: book
-  status: in_progress
+  type: book_excerpt
+  status: null
   topics:
   - animal-rights
   spotify: null
@@ -156,8 +159,8 @@ recordings:
   author_id: null
   url: https://t.me/dilettante_voiceover/578
   date: 2026-11-02
-  type: book
-  status: in_progress
+  type: book_excerpt
+  status: null
   topics: []
   spotify: null
   ia_id: null
@@ -460,8 +463,8 @@ recordings:
   author_id: null
   url: https://t.me/dilettante_voiceover/552
   date: 2026-07-20
-  type: book
-  status: in_progress
+  type: book_excerpt
+  status: null
   topics: []
   spotify: null
   ia_id: null
@@ -583,7 +586,7 @@ recordings:
   type: article
   status: null
   source: Прочие источники
-  topics: &id002 []
+  topics: []
   spotify: null
   ia_id: null
   cover: null
@@ -598,7 +601,7 @@ recordings:
   type: article
   status: null
   source: Прочие источники
-  topics: *id002
+  topics: []
   spotify: null
   ia_id: null
   cover: null
@@ -613,7 +616,7 @@ recordings:
   type: article
   status: null
   source: Прочие источники
-  topics: *id002
+  topics: []
   spotify: null
   ia_id: null
   cover: null
@@ -628,7 +631,7 @@ recordings:
   type: article
   status: null
   source: Прочие источники
-  topics: *id002
+  topics: []
   spotify: null
   ia_id: null
   cover: null

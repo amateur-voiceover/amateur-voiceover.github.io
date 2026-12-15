@@ -4,7 +4,7 @@
 
   <div class="entry-icons">
     {% if entry.spotify %}<a href="{{ entry.spotify }}" class="icon-link spotify-icon-link" target="_blank" rel="noopener" title="Слушать на Spotify"><img src="{{ '/assets/spotify.svg' | relative_url }}" alt="Spotify" class="entry-icon"></a>{% endif %}
-    {% if entry.url %}<a href="{{ entry.url }}" class="icon-link telegram-icon-link" target="_blank" rel="noopener" title="Пост в Telegram"><img src="{{ '/assets/telegram.svg' | relative_url }}" alt="Telegram" class="entry-icon"></a>{% endif %}
+    {% if entry.url and entry.status != 'in_progress' %}<a href="{{ entry.url }}" class="icon-link telegram-icon-link" target="_blank" rel="noopener" title="Пост в Telegram"><img src="{{ '/assets/telegram.svg' | relative_url }}" alt="Telegram" class="entry-icon"></a>{% endif %}
   </div>
 
   {% if book_page %}
