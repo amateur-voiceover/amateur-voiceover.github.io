@@ -26,14 +26,44 @@
     color: $grey-color;
   }
 
+  // Phones: keep the header short so recordings are visible on the first screen
   @media screen and (max-width: 600px) {
+    min-height: 0;
+    padding: calc($spacing-unit / 2) 0;
+
     .wrapper {
-      background-position: center top;
+      background-position: right top;
+      background-size: 84px;
     }
 
     .header-content {
-      margin-right: 0;
-      padding-top: $spacing-unit * 7;
+      margin-right: 92px;
+      padding-top: 0;
+    }
+
+    .site-title {
+      font-size: $base-font-size * 2.5;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .site-info h2 {
+      font-size: $base-font-size;
+      line-height: 1.35;
+      margin: 4px 0 0;
+    }
+
+    .other_platforms {
+      margin-top: 8px;
+    }
+  }
+
+  // Recording pages on phones: drop the tagline too
+  &.site-header--compact {
+    @media screen and (max-width: 600px) {
+      .site-info {
+        display: none;
+      }
     }
   }
 }

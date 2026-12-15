@@ -2,10 +2,10 @@
   var activeType = '';
   var activeTopic = '';
   var activeSource = '';
-  var activeAuthor = '';
+  var activeSearch = '';
 
   function normalize(str) {
-    return (str || '').toLowerCase();
+    return (str || '').toLowerCase().replace(/ё/g, 'е').trim();
   }
 
   function applyFilters() {
@@ -13,15 +13,16 @@
     items.forEach(function (li) {
       var type   = li.getAttribute('data-type') || '';
       var source = li.getAttribute('data-source') || '';
-      var author = li.getAttribute('data-author') || '';
+      var haystack = normalize((li.getAttribute('data-title') || '') + ' ' + (li.getAttribute('data-author') || ''));
       var topics = (li.getAttribute('data-topics') || '').split(' ');
 
       var matchType   = !activeType   || type === activeType;
       var matchTopic  = !activeTopic  || topics.indexOf(activeTopic) !== -1;
       var matchSource = !activeSource || source === activeSource;
-      var matchAuthor = !activeAuthor || normalize(author).indexOf(normalize(activeAuthor)) !== -1;
+      var query = normalize(activeSearch);
+      var matchSearch = !query || haystack.indexOf(query) !== -1;
 
-      li.style.display = (matchType && matchTopic && matchSource && matchAuthor) ? '' : 'none';
+      li.style.display = (matchType && matchTopic && matchSource && matchSearch) ? '' : 'none';
     });
 
     // Hide section headings when all items in their section are hidden
@@ -62,11 +63,11 @@
       });
     }
 
-    // Author search
-    var authorInput = document.getElementById('filter-author');
-    if (authorInput) {
-      authorInput.addEventListener('input', function () {
-        activeAuthor = authorInput.value;
+    // Search by title or author
+    var searchInput = document.getElementById('filter-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        activeSearch = searchInput.value;
         applyFilters();
       });
     }
@@ -78,12 +79,12 @@
         activeType   = '';
         activeTopic  = '';
         activeSource = '';
-        activeAuthor = '';
+        activeSearch = '';
         typeButtons.forEach(function (b) { b.classList.remove('active'); });
         if (typeButtons[0]) typeButtons[0].classList.add('active');
         if (topicSelect) topicSelect.value = '';
         if (sourceSelect) sourceSelect.value = '';
-        if (authorInput)  authorInput.value  = '';
+        if (searchInput)  searchInput.value  = '';
         applyFilters();
       });
     }
