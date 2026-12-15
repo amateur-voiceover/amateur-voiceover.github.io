@@ -23,8 +23,9 @@
 
 | Секрет | Откуда |
 |---|---|
-| `TG_API_ID`, `TG_API_HASH` | https://my.telegram.org → API development tools |
-| `TG_SESSION` | `pip install telethon && python scripts/telegram_sync/login.py` на своём компьютере. Лучше войти отдельным аккаунтом, подписанным на канал: строка сессии даёт доступ к аккаунту |
+| `TG_API_ID`, `TG_API_HASH` | https://my.telegram.org → API development tools. Войти можно своим аккаунтом: код придёт сообщением в приложение Telegram, а не по SMS |
+| `TG_BOT_TOKEN` | Создать бота у @BotFather (`/newbot`) и добавить его администратором канала, без дополнительных прав. Номер телефона не нужен |
+| `TG_SESSION` (вместо бота) | Если хочется читать канал аккаунтом, а не ботом: `pip install telethon && python scripts/telegram_sync/login.py`. Строка сессии даёт доступ к аккаунту, поэтому лучше отдельный аккаунт |
 | `IA_ACCESS_KEY`, `IA_SECRET_KEY` | https://archive.org/account/s3.php под аккаунтом, которому принадлежат элементы `dv-*` |
 
 И **Settings → Actions → General → Workflow permissions**: включить «Allow GitHub Actions to create and approve pull requests».
