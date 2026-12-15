@@ -14,6 +14,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/6YHafcm6EsmF1KTN1pK0Yg
   ia_id: dv-gelderlos-nonviolence
   cover: https://ia600705.us.archive.org/15/items/dv-gelderlos-nonviolence/p-g-piter-gelderloos-kak-nenasilie-zaschischaet-go-1.jpg
+  text_url: https://ru.anarchistlibraries.net/library/piter-gelderloos-kak-nenasilie-zaschischaet-gosudarstvo
 - id: anarchy-works-russian-history
   title: Анархия работает. Примеры из истории России
   author: null
@@ -28,6 +29,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/4MJxrrvtpXlre13E6BItMB
   ia_id: dv-anarchy-works
   cover: https://ia800607.us.archive.org/0/items/dv-anarchy-works/24955583.jpg
+  text_url: https://ru.anarchistlibraries.net/library/anarhiya-rabotaet
 - id: malatesta-ten-talks
   title: Десять бесед об анархизме
   author: Эррико Малатеста
@@ -40,6 +42,7 @@ recordings:
   spotify: https://open.spotify.com/episode/50RBA8rrxY3Y9sBkrBrSfm
   ia_id: dv-malatesta-ten-talks
   cover: https://ia600706.us.archive.org/28/items/dv-malatesta-ten-talks/cover.jpg
+  text_url: https://ru.anarchistlibraries.net/library/erriko-malatesta-kratkaya-sistema-anarhizma-v-desyati-besedah
 - id: gelderlos-prison
   title: Тюрьма
   author: Питер Гелдерлоос
@@ -54,6 +57,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/49XXP1htvEFrYKvmGRggXu
   ia_id: dv-gelderlos-prison
   cover: https://ia803209.us.archive.org/4/items/dv-gelderlos-prison/Piter_Gelderloos__Tyurma.jpeg
+  text_url: https://ru.anarchistlibraries.net/library/piter-gelderloos-tyurma
 - id: black-abolition-work
   title: Упразднение работы
   author: Боб Блэк
@@ -67,6 +71,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1e2DP77WqmA8LlIA4vbPUJ
   ia_id: dv-black-abolition-work
   cover: https://ia802800.us.archive.org/30/items/dv-black-abolition-work/9781942801382_thumb.jpg
+  text_url: https://ru.anarchistlibraries.net/library/bob-blek-uprazdnenie-raboty
 - id: dedok-parallel-world
   title: Цвета параллельного мира
   author: Николай Дедок
@@ -80,6 +85,7 @@ recordings:
   spotify: https://open.spotify.com/episode/59vBsacltv60fOgHYTwSdX
   ia_id: dv-dedok-parallel-world
   cover: https://ia800709.us.archive.org/13/items/dv-dedok-parallel-world/images.jpeg
+  text_url: https://ru.anarchistlibraries.net/library/nikolaj-dedok-cveta-parallelnogo-mira
 - id: ward-anarchism-intro
   title: 'Анархизм: очень краткое введение'
   author: Колин Вард
@@ -93,6 +99,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2dlOd9RHi3dnNVQhA2tEa3
   ia_id: dv-ward-anarchism-intro
   cover: https://ia800909.us.archive.org/32/items/dv-ward-anarchism-intro/Ward_intro_cover.jpg
+  text_url: https://ru.anarchistlibraries.net/library/kolin-vard-anarhizm-ochen-kratkoe-vvedenie
 - id: pustunya
   title: Пустыня
   author: Аноним
@@ -126,6 +133,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/526
   - title: 10. Пустыня
     url: https://t.me/dilettante_voiceover/527
+  text_url: https://ru.anarchistlibraries.net/library/anonymous-desert-ru
 - id: golodnaya-step
   title: Голодная степь
   author: Сара Камерон
@@ -230,6 +238,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/345
   - title: Часть 6
     url: https://t.me/dilettante_voiceover/351
+  text_url: https://ru.anarchistlibraries.net/library/crimethinc-bor-ba-za-nashi-zhizni
 - id: kosovo-gaskarov
   title: Корреспондент Гаскаров в аду и другие истории
   author: Петя Косово
@@ -342,6 +351,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/230
   - title: Экономика. Часть 4
     url: https://t.me/dilettante_voiceover/236
+  text_url: https://ru.anarchistlibraries.net/library/piter-gelderloos-anarhiya-rabotaet
 - id: carson-iron-fist
   ia_id: dv-carson-iron-fist
   cover: https://archive.org/download/dv-carson-iron-fist/photo_2025-08-25_16-51-35.jpeg
@@ -444,6 +454,8 @@ recordings:
     url: https://t.me/dilettante_voiceover/532
   - title: Глава 1
     url: https://t.me/dilettante_voiceover/535
+  text_url: https://theanarchistlibrary.org/library/alexei-borovoy-anarchism
+  text_lang: en
 - id: bookchin-future-revolution
   ia_id: dv-bookchin-future-revolution
   cover: https://archive.org/download/dv-bookchin-future-revolution/The-Next-Revolution_Cover.jpg
@@ -480,6 +492,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/529
   - title: Глава 2
     url: https://t.me/dilettante_voiceover/537
+  text_url: https://ru.anarchistlibraries.net/library/djejms-skott-iskusstvo-byt-nepodvlastnym
 - id: torres-making-a-killing
   ia_id: dv-torres-making-a-killing
   cover: https://archive.org/download/dv-torres-making-a-killing/Sovershaja-ubijstvo-oblozhka.jpg
@@ -567,6 +580,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/513
   - title: Воля к власти как исчезновение
     url: https://t.me/dilettante_voiceover/533
+  text_url: https://ru.anarchistlibraries.net/library/taz
 - id: dubovyk-makhno-economy
   ia_id: dv-dubovyk-makhno-economy
   cover: https://archive.org/download/dv-dubovyk-makhno-economy/cover.jpg
@@ -686,6 +700,7 @@ recordings:
   topics:
   - history
   spotify: https://open.spotify.com/episode/1g1Z7TEM7Wx530yjDMwE38
+  text_url: https://ru.anarchistlibraries.net/library/vol-tarina-de-kler-parizhskaia-kommuna
 - id: gorbunov-zapatistas
   ia_id: dv-gorbunov-zapatistas
   cover: https://archive.org/download/dv-gorbunov-zapatistas/cover.jpg
@@ -716,6 +731,8 @@ recordings:
   - history
   - makhno
   spotify: https://open.spotify.com/episode/7D3FeoYtWuQ6NyioZbvxEd
+  text_url: https://theanarchistlibrary.org/library/anatoly-dubovik-fire-and-passion
+  text_lang: en
 - id: collectivization-catalonia
   ia_id: dv-collectivization-catalonia
   cover: https://archive.org/download/dv-collectivization-catalonia/cover.jpg
@@ -730,6 +747,7 @@ recordings:
   - history
   - labor
   spotify: https://open.spotify.com/episode/5JeRVuEn8AbDA7hCjiTY8j
+  text_url: https://ru.anarchistlibraries.net/library/avgustin-zukhi-kollektivizatsiia-v-katalonii-1955
 - id: dubovyk-directions-anarchism
   ia_id: dv-dubovyk-directions-anarchism
   cover: https://archive.org/download/dv-dubovyk-directions-anarchism/cover.jpg
@@ -879,6 +897,8 @@ recordings:
   - likbez
   - resistance
   spotify: https://open.spotify.com/episode/0lREJa7SEqw92eSijaJ5km
+  text_url: https://theanarchistlibrary.org/library/crimethinc-what-is-security-culture
+  text_lang: en
 - id: fiscella-anarcho-islam
   ia_id: dv-fiscella-anarcho-islam
   cover: https://archive.org/download/dv-fiscella-anarcho-islam/cover.jpg
@@ -907,6 +927,7 @@ recordings:
   topics:
   - religious-anarchism
   spotify: https://open.spotify.com/episode/0Hboy6PfXOdZ4cof1Gv79N
+  text_url: https://ru.anarchistlibraries.net/library/gary-snider-buddistskij-anarhizm
 - id: myths-che-guevara
   ia_id: dv-myths-che-guevara
   cover: https://archive.org/download/dv-myths-che-guevara/cover.jpg
@@ -935,6 +956,7 @@ recordings:
   - labor
   - history
   spotify: https://open.spotify.com/episode/5ILeQDEOcSD3HLuE3ss3zA
+  text_url: https://ru.anarchistlibraries.net/library/igor-podshivalov-chikagskie-mucheniki
 - id: anarchism-japan
   ia_id: dv-anarchism-japan
   title: Анархизм в Японии (о Фумико Канеко, Ито Ноэ, Кано Суга)
@@ -1011,6 +1033,7 @@ recordings:
   - antimilitarism
   - resistance
   spotify: https://open.spotify.com/episode/0DoCVvjG3jVl4HOF3FYFDq
+  text_url: https://teletype.in/@femantiwarresistance/Feminisms_under_Dictatorship
 - id: foer-eating-animals
   ia_id: dv-foer-eating-animals
   cover: https://archive.org/download/dv-foer-eating-animals/cover.jpg
@@ -1054,6 +1077,8 @@ recordings:
   topics:
   - animal-rights
   spotify: https://open.spotify.com/episode/5sOeH8Uc4M270NB0JaJzHs
+  text_url: https://theanarchistlibrary.org/library/brian-a-dominick-animal-liberation-and-social-revolution
+  text_lang: en
 - id: khromyi-individualism-socialism
   ia_id: dv-khromyi-individualism-socialism
   cover: https://archive.org/download/dv-khromyi-individualism-socialism/cover.jpg
@@ -1068,6 +1093,7 @@ recordings:
   topics:
   - individualist-anarchism
   spotify: https://open.spotify.com/episode/0orj2Rusp5ku7KxPMVh9k2
+  text_url: https://ru.anarchistlibraries.net/library/denis-khromyi-individualizm-i-sotsializm
 - id: podshivalov-betrayed-revolution
   ia_id: dv-podshivalov-betrayed-revolution
   cover: https://archive.org/download/dv-podshivalov-betrayed-revolution/cover.jpg
@@ -1082,6 +1108,7 @@ recordings:
   topics:
   - history
   spotify: https://open.spotify.com/episode/5mEY4wvv1uFDYDKvbVjzn3
+  text_url: https://ru.anarchistlibraries.net/library/igor-podshivalov-predanaya-revolyuciya
 - id: budnitsky-men-women-red-army
   ia_id: dv-budnitsky-men-women-red-army
   cover: https://archive.org/download/dv-budnitsky-men-women-red-army/cover.jpg
@@ -1183,6 +1210,7 @@ recordings:
   - individualist-anarchism
   - resistance
   spotify: https://open.spotify.com/episode/47XZaKwSxm7oyWwywZ1EVr
+  text_url: https://ru.anarchistlibraries.net/library/genri-devid-toro-o-grazhdanskom-nepovinovenii
 - id: shypunov-anarchosyndicalism
   ia_id: dv-shypunov-anarchosyndicalism
   cover: https://archive.org/download/dv-shypunov-anarchosyndicalism/cover.jpg
@@ -1227,6 +1255,7 @@ recordings:
   - individualist-anarchism
   - anarchist-pedagogy
   spotify: https://open.spotify.com/episode/18Gy7AN9Qe48F4vA3A1akY
+  text_url: https://ru.anarchistlibraries.net/library/education-sucks
 - id: labadie-war
   ia_id: dv-labadie-war
   title: Война, война и ещё раз война
@@ -1255,6 +1284,7 @@ recordings:
   topics:
   - anarcho-primitivism
   spotify: https://open.spotify.com/episode/4fHKwDMBnuuLjqKo2oqjJr
+  text_url: https://ru.anarchistlibraries.net/library/dzhon-zerzan-levaki-net-spasibo
 - id: ryabov-escape-as-revolt
   ia_id: dv-ryabov-escape-as-revolt
   cover: https://archive.org/download/dv-ryabov-escape-as-revolt/cover.jpg
@@ -1284,6 +1314,7 @@ recordings:
   - history
   - resistance
   spotify: https://open.spotify.com/episode/4FZOC3CpdqT4dW5PVmHmBg
+  text_url: https://ru.anarchistlibraries.net/library/zelenaia-kniga-ira
 - id: malatesta-anarchy-order
   ia_id: dv-malatesta-anarchy-order
   title: Анархия и порядок
@@ -1297,6 +1328,7 @@ recordings:
   topics:
   - likbez
   spotify: https://open.spotify.com/episode/1aPPSzCT0VIKss9lzT4wxR
+  text_url: https://ru.anarchistlibraries.net/library/erriko-malatesta-anarhiya-i-poryadok
 - id: autonomous-action-durruti
   ia_id: dv-autonomous-action-durruti
   cover: https://archive.org/download/dv-autonomous-action-durruti/cover.jpg
@@ -1325,6 +1357,7 @@ recordings:
   topics:
   - likbez
   spotify: https://open.spotify.com/episode/1QNVHdbFoaALNGOct9AJxr
+  text_url: https://ru.anarchistlibraries.net/library/devid-greber-ty-anarhist-otvet-mojet-tebya-udivit
 - id: carson-anarchism-without-adjectives
   ia_id: dv-carson-anarchism-without-adjectives
   cover: https://archive.org/download/dv-carson-anarchism-without-adjectives/cover.jpg
@@ -1339,6 +1372,7 @@ recordings:
   topics:
   - individualist-anarchism
   spotify: null
+  text_url: https://ru.anarchistlibraries.net/library/kevin-carson-anarkhizm-bez-prilagatelnykh
 - id: de-cleyre-paris-commune-other
   ia_id: dv-de-cleyre-paris-commune-other
   title: Парижская коммуна
@@ -1352,6 +1386,7 @@ recordings:
   topics:
   - history
   spotify: https://open.spotify.com/episode/2Cp3MVXqXh7wsSl0nd06C4
+  text_url: https://ru.anarchistlibraries.net/library/vol-tarina-de-kler-parizhskaia-kommuna
 - id: romanov-anarchy-mother-of-order
   ia_id: dv-romanov-anarchy-mother-of-order
   cover: https://archive.org/download/dv-romanov-anarchy-mother-of-order/cover.jpg
@@ -1366,6 +1401,7 @@ recordings:
   topics:
   - likbez
   spotify: https://open.spotify.com/episode/6kLNn2Nbt558xl4HiSLMW9
+  text_url: https://ru.anarchistlibraries.net/library/ilya-romanov-anarhiya-mat-poryadka
 - id: gerasimov-mystical-anarchists
   ia_id: dv-gerasimov-mystical-anarchists
   cover: https://archive.org/download/dv-gerasimov-mystical-anarchists/cover.jpg
@@ -1393,6 +1429,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/104Hud0NK7DtYGTiQo4kbN
+  text_url: https://ru.anarchistlibraries.net/library/per-klastr-obschestvo-protiv-gosudarstva
 - id: nettlau-anarchists-war
   ia_id: dv-nettlau-anarchists-war
   title: Что должны делать анархисты в случае войны
@@ -1406,6 +1443,7 @@ recordings:
   topics:
   - antimilitarism
   spotify: https://open.spotify.com/episode/3U85DZUccaDBoYW0Yj047g
+  text_url: https://ru.anarchistlibraries.net/library/maks-nettlau-chto-doljny-delat-anarhisty-v-sluchae-vojny
 - id: kropotkin-satisfaction-for-all
   ia_id: dv-kropotkin-satisfaction-for-all
   title: Довольство для всех
@@ -1419,6 +1457,7 @@ recordings:
   topics:
   - labor
   spotify: https://open.spotify.com/episode/3p5NZjRjlmbC3x8XhMH4Xe
+  text_url: https://ru.anarchistlibraries.net/library/petr-kropotkin-hleb-i-volya
 - id: kropotkin-political-rights
   ia_id: dv-kropotkin-political-rights
   title: Политические права
@@ -1431,6 +1470,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/4lNNgvb8Ij02knG5Je0rAi
+  text_url: https://ru.anarchistlibraries.net/library/petr-kropotkin-politicheskie-prava
 - id: kropotkin-antimilitarism
   ia_id: dv-kropotkin-antimilitarism
   title: Антимилитаризм. Был ли он ясно понят?
@@ -1444,6 +1484,7 @@ recordings:
   topics:
   - antimilitarism
   spotify: https://open.spotify.com/episode/3HqmTqYTeIxgRWHUp2DdBX
+  text_url: https://ru.anarchistlibraries.net/library/piotr-kropotkin-antimilitarizm-byl-li-on-iasno-poniat
 - id: kropotkin-our-riches
   ia_id: dv-kropotkin-our-riches
   title: Наши богатства
@@ -1457,6 +1498,7 @@ recordings:
   topics:
   - labor
   spotify: https://open.spotify.com/episode/4EOqFm852MXXpbYS9fnh8d
+  text_url: https://ru.anarchistlibraries.net/library/petr-kropotkin-hleb-i-volya
 - id: goldman-child-enemies
   ia_id: dv-goldman-child-enemies
   title: Ребенок и его враги
@@ -1471,6 +1513,8 @@ recordings:
   - feminism
   - anarchist-pedagogy
   spotify: https://open.spotify.com/episode/72jyjqLo61MVIwztWwVsQv
+  text_url: https://theanarchistlibrary.org/library/emma-goldman-the-child-and-its-enemies
+  text_lang: en
 - id: volin-red-fascism
   ia_id: dv-volin-red-fascism
   title: Красный фашизм
@@ -1485,6 +1529,7 @@ recordings:
   - history
   - antifascism
   spotify: https://open.spotify.com/episode/4amlMIDCBxAim4zPCYiLU5
+  text_url: https://ru.anarchistlibraries.net/library/vsevolod-volin-krasnyj-fashizm
 - id: kalinina-never-alone
   ia_id: dv-kalinina-never-alone
   cover: https://archive.org/download/dv-kalinina-never-alone/cover.jpg
@@ -1512,6 +1557,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/2YPwHsD8E3VxftvZTEwpgC
+  text_url: https://ru.anarchistlibraries.net/library/dzheims-gil-om-federalizm
 - id: black-grebe-sea
   ia_id: dv-black-grebe-sea
   cover: https://archive.org/download/dv-black-grebe-sea/cover.jpg
@@ -1526,6 +1572,7 @@ recordings:
   topics:
   - ecology
   spotify: https://open.spotify.com/episode/1ryuL456vy8ba2LL4plDuN
+  text_url: https://ru.anarchistlibraries.net/library/chernaya-chomga-ot-kogo-my-spasaem-more
 - id: carson-corporate-capitalism
   ia_id: dv-carson-corporate-capitalism
   cover: https://archive.org/download/dv-carson-corporate-capitalism/cover.jpg
@@ -1541,6 +1588,8 @@ recordings:
   - labor
   - individualist-anarchism
   spotify: https://open.spotify.com/episode/6uNCeuHKdypU745vEtZCua
+  text_url: https://theanarchistlibrary.org/library/kevin-carson-why-corporate-capitalism-is-unsustainable
+  text_lang: en
 - id: glitterbomb-cooperatives
   ia_id: dv-glitterbomb-cooperatives
   cover: https://archive.org/download/dv-glitterbomb-cooperatives/cover.jpg
@@ -1555,6 +1604,7 @@ recordings:
   topics:
   - labor
   spotify: https://open.spotify.com/episode/4uSarazNjWzOAbrPFS6eDL
+  text_url: https://ru.anarchistlibraries.net/library/logan-marie-glitterbomb-kommunizatsiia-obshchestva-pri-pomoshchi-potrebitel-skikh-kooperativov
 - id: watson-civilization-jet
   ia_id: dv-watson-civilization-jet
   cover: https://archive.org/download/dv-watson-civilization-jet/cover.jpg
@@ -1570,6 +1620,8 @@ recordings:
   - ecology
   - anarcho-primitivism
   spotify: https://open.spotify.com/episode/6JqHNcJnXvF7V3bXmB5bND
+  text_url: https://theanarchistlibrary.org/library/david-watson-civilization-is-like-a-jetliner
+  text_lang: en
 - id: gibson-dirty-work
   ia_id: dv-gibson-dirty-work
   cover: https://archive.org/download/dv-gibson-dirty-work/cover.jpg
@@ -1584,6 +1636,7 @@ recordings:
   topics:
   - labor
   spotify: https://open.spotify.com/episode/5VsZEPYaP9gUogdtEC1ok9
+  text_url: https://ru.anarchistlibraries.net/library/gibson-toni-kto-budet-delat-griaznuiu-rabotu
 - id: baker-means-ends
   ia_id: dv-baker-means-ends
   cover: https://archive.org/download/dv-baker-means-ends/cover.jpg
@@ -1598,6 +1651,7 @@ recordings:
   topics:
   - post-anarchism
   spotify: https://open.spotify.com/episode/0mCXhklJSRZcN4n7OtOrYR
+  text_url: https://ru.anarchistlibraries.net/library/zoi-beiker-sredstva-i-tseli
 - id: wee-market-anarchism
   ia_id: dv-wee-market-anarchism
   cover: https://archive.org/download/dv-wee-market-anarchism/cover.jpg
@@ -1612,6 +1666,7 @@ recordings:
   topics:
   - individualist-anarchism
   spotify: https://open.spotify.com/episode/6ip3vvHxPuGDnWgSNpNJtz
+  text_url: https://ru.anarchistlibraries.net/library/market-anarchy-vs-anarcho-capitalism
 - id: reclus-homeland-humanity
   ia_id: dv-reclus-homeland-humanity
   title: Родина и человечество
@@ -1624,6 +1679,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/23dLtHwH5Lgykc21ZNk3I8
+  text_url: https://ru.anarchistlibraries.net/library/elize-reklyu-rodina-i-chelovechestvo
 - id: labadie-what-is-man
   ia_id: dv-labadie-what-is-man
   title: Что такое человек и весь мир театр
@@ -1650,6 +1706,8 @@ recordings:
   topics:
   - individualist-anarchism
   spotify: https://open.spotify.com/episode/0qQbpPKvKGPCNIDWTrX9jx
+  text_url: https://theanarchistlibrary.org/library/infantile-radicalism
+  text_lang: en
 - id: anon-security-culture-recipe
   ia_id: dv-anon-security-culture-recipe
   title: Уверенность. Отвага. Родство. Доверие. Рецепт культуры безопасности
@@ -1662,6 +1720,7 @@ recordings:
   topics:
   - resistance
   spotify: https://open.spotify.com/episode/0G2wrWPtKnhsJLPBCR1qZU
+  text_url: https://ru.anarchistlibraries.net/library/anonymous-retsept-kultury-bezopasnosti
 - id: kropotkin-are-we-good-enough
   ia_id: dv-kropotkin-are-we-good-enough
   title: Достаточно ли мы хороши
@@ -1674,6 +1733,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/26nMiZas0GRyWhtBtmQncy
+  text_url: https://ru.anarchistlibraries.net/library/piotr-kropotkin-dostatochno-li-my-khoroshi
 - id: markelov-red-book-antifa
   ia_id: dv-markelov-red-book-antifa
   title: Красная книга антифа
@@ -1718,6 +1778,8 @@ recordings:
   - history
   - belarus
   spotify: https://open.spotify.com/episode/4gEGdArIp7l9Zy2z1duJXt
+  text_url: https://theanarchistlibrary.org/library/pauliuk-kanavalchyk-anarchist-movement-in-belarus-1992-2002
+  text_lang: en
 - id: ukrainka-nadiia
   ia_id: dv-ukrainka-nadiia
   cover: https://archive.org/services/img/dv-ukrainka-nadiia
@@ -1730,6 +1792,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/3nXtpSosfJ2NgLmqJqbEV7
+  text_url: https://stihi.ru/2011/11/15/9055
 - id: nefor-manuscripts
   ia_id: dv-nefor-manuscripts
   cover: https://archive.org/download/dv-nefor-manuscripts/Nefer_poem_KBC_off80_final.jpeg
@@ -1742,6 +1805,7 @@ recordings:
   status: complete
   topics: []
   spotify: https://open.spotify.com/episode/7oQwAETVMcaR9fB8GB5p6A
+  text_url: https://www.rtpbooks.info/product/zapiski-iz-shkatulki-sasha-nefer/
 - id: george-zapatista-tale
   ia_id: dv-george-zapatista-tale
   cover: https://archive.org/download/dv-george-zapatista-tale/cover.jpg
@@ -1873,3 +1937,4 @@ recordings:
   topics:
   - history
   spotify: https://open.spotify.com/episode/0DtnDsWV07FDh7Zg38sIMa
+  text_url: https://ru.anarchistlibraries.net/library/aleksej-alekseevich-borovoj-anarhistskij-manifest
