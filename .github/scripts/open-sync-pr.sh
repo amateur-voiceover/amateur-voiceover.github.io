@@ -16,7 +16,9 @@ if [ ! -s "$REPORT" ]; then
   exit 0
 fi
 
-git add -A -- . ':!telegram_sync_report.md'
+# The report file is in .gitignore, so a plain add leaves it out. (Excluding it
+# with a ':!' pathspec makes git exit 1 because the path is ignored.)
+git add -A -- .
 if git diff --cached --quiet; then
   echo "No changes."
   exit 0
