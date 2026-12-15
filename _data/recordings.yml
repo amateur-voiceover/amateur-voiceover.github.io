@@ -561,6 +561,7 @@ recordings:
     url: https://t.me/dilettante_voiceover/533
 - id: dubovyk-makhno-economy
   ia_id: dv-dubovyk-makhno-economy
+  cover: https://archive.org/download/dv-dubovyk-makhno-economy/cover.jpg
   title: Экономика махновщины
   author: Анатолий Дубовик
   author_id: dubovyk
@@ -574,6 +575,7 @@ recordings:
   spotify: https://open.spotify.com/episode/78Z1dO7F9EBGT7g9WIIGQa
 - id: dubovyk-makhno-amnesty-thanks
   ia_id: dv-dubovyk-makhno-amnesty-thanks
+  cover: https://archive.org/download/dv-dubovyk-makhno-amnesty-thanks/cover.jpg
   title: «Поблагодарили за борьбу против белых, а потом расстреляли». Конец союза
     красных и Махно
   author: Анатолий Дубовик
@@ -588,6 +590,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3ZGwpf9SfTjvmDj7io4ZVs
 - id: dubovyk-makhno-amnesty-false
   ia_id: dv-dubovyk-makhno-amnesty-false
+  cover: https://archive.org/download/dv-dubovyk-makhno-amnesty-false/cover.jpg
   title: Обманчивая амнистия. Как чекисты уничтожали махновцев, добровольно сложивших
     оружие
   author: Анатолий Дубовик
@@ -602,6 +605,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3CgURy293aQ3e8kTX3IicF
 - id: leeder-anarchofeminism
   ia_id: dv-leeder-anarchofeminism
+  cover: https://archive.org/download/dv-leeder-anarchofeminism/cover.jpg
   title: Анархо-феминизм
   author: Элейн Лиидэр
   author_id: liider
@@ -614,6 +618,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3kratiHUBlDTeQn6sTthEY
 - id: rakhmaninova-weil
   ia_id: dv-rakhmaninova-weil
+  cover: https://archive.org/download/dv-rakhmaninova-weil/cover.jpg
   title: Апофатический анархизм Симоны Вейль
   author: Мария Рахманинова
   author_id: rakhmaninova
@@ -626,6 +631,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1TEG3B4mPMSAk8OjKQdrcd
 - id: eichner-michel-colonialism
   ia_id: dv-eichner-michel-colonialism
+  cover: https://archive.org/download/dv-eichner-michel-colonialism/cover.jpg
   title: 'Язык империализма и язык освобождения: Луиза Мишель и колониальные отношения
     между французами и канаками'
   author: Каролин Дж. Эйхнер
@@ -640,6 +646,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0xjvMMI4BadDZJ9znKgbDT
 - id: basf-bangladesh
   ia_id: dv-basf-bangladesh
+  cover: https://archive.org/download/dv-basf-bangladesh/cover.jpg
   title: 'Работницы чайных плантаций в Бангладеш: больше работы, меньше жизни'
   author: BASF
   author_id: basf
@@ -665,6 +672,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1g1Z7TEM7Wx530yjDMwE38
 - id: gorbunov-zapatistas
   ia_id: dv-gorbunov-zapatistas
+  cover: https://archive.org/download/dv-gorbunov-zapatistas/cover.jpg
   title: «Править подчиняясь». Как устроено сапатистское самоуправление?
   author: Валентин Горбунов
   author_id: gorbunov-v
@@ -677,6 +685,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1ZXKzI3NxTCXntmhGJuidd
 - id: dubovyk-nikiforova
   ia_id: dv-dubovyk-nikiforova
+  cover: https://archive.org/download/dv-dubovyk-nikiforova/cover.jpg
   title: 'Мария Никифорова: жизнь и смерть анархистки'
   author: Анатолий Дубовик
   author_id: dubovyk
@@ -691,6 +700,7 @@ recordings:
   spotify: https://open.spotify.com/episode/7D3FeoYtWuQ6NyioZbvxEd
 - id: collectivization-catalonia
   ia_id: dv-collectivization-catalonia
+  cover: https://archive.org/download/dv-collectivization-catalonia/cover.jpg
   title: Коллективизация в Каталонии
   author: null
   url: https://t.me/dilettante_voiceover/284
@@ -703,6 +713,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5JeRVuEn8AbDA7hCjiTY8j
 - id: dubovyk-directions-anarchism
   ia_id: dv-dubovyk-directions-anarchism
+  cover: https://archive.org/download/dv-dubovyk-directions-anarchism/cover.jpg
   title: 'Неактуальная тема: о направлениях анархизма'
   author: Анатолий Дубовик
   author_id: dubovyk
@@ -715,6 +726,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3lbFxLiD3uEkTbM8PqyvxF
 - id: barmalei-slaughterhouse-excerpt
   ia_id: dv-barmalei-slaughterhouse-excerpt
+  cover: https://archive.org/download/dv-barmalei-slaughterhouse-excerpt/cover.jpg
   title: Бойня (отрывок)
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -728,6 +740,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0wACsR1pCRrijddBb2erM2
 - id: barmalei-slaughterhouse-timor
   ia_id: dv-barmalei-slaughterhouse-timor
+  cover: https://archive.org/download/dv-barmalei-slaughterhouse-timor/cover.jpg
   title: 'Бойня. Тимор: независимость и оккупация'
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -742,6 +755,7 @@ recordings:
   spotify: https://open.spotify.com/episode/7Hfam4cXxHQjGNWhC8Holk
 - id: barmalei-nuremberg
   ia_id: dv-barmalei-nuremberg
+  cover: https://archive.org/download/dv-barmalei-nuremberg/cover.jpg
   title: Дорога в Нюрнберг
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -755,6 +769,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4Ru9MqUIC6ITI2m57YA1PH
 - id: barmalei-miners
   ia_id: dv-barmalei-miners
+  cover: https://archive.org/download/dv-barmalei-miners/cover.jpg
   title: 'Шахтеры и Железная леди: кто сильней?'
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -768,6 +783,7 @@ recordings:
   spotify: https://open.spotify.com/episode/42AoZT4d4u52B7lcY4TWGu
 - id: barmalei-africa-coups
   ia_id: dv-barmalei-africa-coups
+  cover: https://archive.org/download/dv-barmalei-africa-coups/cover.jpg
   title: Эпидемия Африканских переворотов
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -780,6 +796,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6N9Kg37Hm0QUyNtLzT4wqK
 - id: barmalei-alf
   ia_id: dv-barmalei-alf
+  cover: https://archive.org/download/dv-barmalei-alf/cover.jpg
   title: Animal Liberation Front (ALF)
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -793,6 +810,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4oMTdQtoYsatzMEjvV7gbc
 - id: barmalei-dictators-die
   ia_id: dv-barmalei-dictators-die
+  cover: https://archive.org/download/dv-barmalei-dictators-die/cover.jpg
   title: Как умирают диктаторы
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -805,6 +823,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2Y5lPZrEj0NVg5fGZDUlXS
 - id: barmalei-student-resistance
   ia_id: dv-barmalei-student-resistance
+  cover: https://archive.org/download/dv-barmalei-student-resistance/cover.jpg
   title: Студенческое сопротивление диктатуре в Аргентине и Греции
   author: Бармалеи/Партизаны
   author_id: barmalei
@@ -819,6 +838,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/2FrAiFEahfptrkcjXU3CXv
 - id: crimethinc-security-culture
   ia_id: dv-crimethinc-security-culture
+  cover: https://archive.org/download/dv-crimethinc-security-culture/cover.jpg
   title: Что такое культура безопасности
   author: Crimethinc
   author_id: crimethinc
@@ -832,6 +852,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0lREJa7SEqw92eSijaJ5km
 - id: fiscella-anarcho-islam
   ia_id: dv-fiscella-anarcho-islam
+  cover: https://archive.org/download/dv-fiscella-anarcho-islam/cover.jpg
   title: Анархо-Ислам
   author: Энтони Т. Фискелла
   author_id: fiskella
@@ -844,6 +865,7 @@ recordings:
   spotify: https://open.spotify.com/episode/69UNHCtbg8TAmz0x6LJold
 - id: snyder-anarcho-buddhism
   ia_id: dv-snyder-anarcho-buddhism
+  cover: https://archive.org/download/dv-snyder-anarcho-buddhism/cover.jpg
   title: Анархо-буддизм
   author: Гэри Снайдер
   author_id: snyder
@@ -856,6 +878,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0Hboy6PfXOdZ4cof1Gv79N
 - id: myths-che-guevara
   ia_id: dv-myths-che-guevara
+  cover: https://archive.org/download/dv-myths-che-guevara/cover.jpg
   title: 'Мифы и легенды: Че Гевара'
   author: null
   url: https://t.me/dilettante_voiceover/80
@@ -867,6 +890,7 @@ recordings:
   spotify: https://open.spotify.com/episode/3SrvM1M954inNPxvaoIdHk
 - id: podshivalov-chicago-martyrs
   ia_id: dv-podshivalov-chicago-martyrs
+  cover: https://archive.org/download/dv-podshivalov-chicago-martyrs/cover.jpg
   title: Чикагские мученики
   author: Игорь Подшивалов
   author_id: podshivalov
@@ -893,6 +917,7 @@ recordings:
   spotify: https://open.spotify.com/playlist/2PdGasmwoaHoETxfKbrQ2e
 - id: kaneko-biography
   ia_id: dv-kaneko-biography
+  cover: https://archive.org/download/dv-kaneko-biography/cover.jpg
   title: Биография Канеко Фумико
   author: null
   url: https://t.me/dilettante_voiceover/186
@@ -906,6 +931,7 @@ recordings:
   spotify: https://open.spotify.com/episode/49OVN0LTHpOIdg6fucr1Dj
 - id: mann-animal-liberation-history
   ia_id: dv-mann-animal-liberation-history
+  cover: https://archive.org/download/dv-mann-animal-liberation-history/cover.jpg
   title: История движения за освобождение животных
   author: Кит Манн
   author_id: mann
@@ -919,6 +945,7 @@ recordings:
   spotify: https://open.spotify.com/episode/13K0r9ZHo3OeHSuW0FJl39
 - id: podshivalov-zhanna-darc
   ia_id: dv-podshivalov-zhanna-darc
+  cover: https://archive.org/download/dv-podshivalov-zhanna-darc/cover.jpg
   title: Жанна д'Арк сибирской контрреволюции
   author: Игорь Подшивалов
   author_id: podshivalov
@@ -932,6 +959,7 @@ recordings:
   spotify: https://open.spotify.com/episode/182710ZxPdmTghv1R5KCQk
 - id: piper-women-pinochet
   ia_id: dv-piper-women-pinochet
+  cover: https://archive.org/download/dv-piper-women-pinochet/cover.jpg
   title: Женское сопротивление диктатуре Пиночета
   author: Ядвига Пипер-Муни
   author_id: piper-mooney
@@ -947,6 +975,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0DoCVvjG3jVl4HOF3FYFDq
 - id: foer-eating-animals
   ia_id: dv-foer-eating-animals
+  cover: https://archive.org/download/dv-foer-eating-animals/cover.jpg
   title: Eating Animals
   author: Джонатан Фоер
   author_id: foer
@@ -959,6 +988,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5LJfonPU4lcpjm4hhYqRn2
 - id: hugsson-harry-potter-animals
   ia_id: dv-hugsson-harry-potter-animals
+  cover: https://archive.org/download/dv-hugsson-harry-potter-animals/cover.jpg
   title: Забота о «магических» существах? Моральная оценка литературного тропа «Любитель
     животных» в Гарри Поттере
   author: Анника Хьюгссон
@@ -972,6 +1002,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4Bw2TxCzfcZnonScqIovMc
 - id: dominick-animal-liberation-revolution
   ia_id: dv-dominick-animal-liberation-revolution
+  cover: https://archive.org/download/dv-dominick-animal-liberation-revolution/cover.jpg
   title: Освобождение животных и социальная революция
   author: Брайн А. Доминик
   author_id: dominic
@@ -984,6 +1015,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5sOeH8Uc4M270NB0JaJzHs
 - id: khromyi-individualism-socialism
   ia_id: dv-khromyi-individualism-socialism
+  cover: https://archive.org/download/dv-khromyi-individualism-socialism/cover.jpg
   title: Индивидуализм и социализм
   author: Денис Хромый
   author_id: khromyy
@@ -996,6 +1028,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0orj2Rusp5ku7KxPMVh9k2
 - id: podshivalov-betrayed-revolution
   ia_id: dv-podshivalov-betrayed-revolution
+  cover: https://archive.org/download/dv-podshivalov-betrayed-revolution/cover.jpg
   title: Преданная революция
   author: Игорь Подшивалов
   author_id: podshivalov
@@ -1008,6 +1041,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5mEY4wvv1uFDYDKvbVjzn3
 - id: budnitsky-men-women-red-army
   ia_id: dv-budnitsky-men-women-red-army
+  cover: https://archive.org/download/dv-budnitsky-men-women-red-army/cover.jpg
   title: Мужчины и женщины в Красной армии
   author: Олег Будницкий
   author_id: budnitsky
@@ -1021,6 +1055,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2hqiLaEiJCjXKxHfUKnwQN
 - id: maltsberger-hostility-suicide
   ia_id: dv-maltsberger-hostility-suicide
+  cover: https://archive.org/download/dv-maltsberger-hostility-suicide/cover.jpg
   title: Клиническое исследование роли враждебности и пожеланий смерти со стороны
     семьи и общества при суицидальных попытках
   author: Джон Молтсбергер
@@ -1035,6 +1070,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2nvQ13VyJPhQSLcqHK1zzc
 - id: maltsberger-suicide-risk
   ia_id: dv-maltsberger-suicide-risk
+  cover: https://archive.org/download/dv-maltsberger-suicide-risk/cover.jpg
   title: 'Опасность самоубийства: клиническая оценка и принятие решений'
   author: Джон Молтсбергер
   author_id: moltsberger
@@ -1060,6 +1096,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6V6oz1fIVXVjPj4DPquUe8
 - id: memorial-katyn
   ia_id: dv-memorial-katyn
+  cover: https://archive.org/download/dv-memorial-katyn/cover.jpg
   title: Катынское преступление
   author: Международное общество «Мемориал»
   author_id: memorial
@@ -1098,6 +1135,7 @@ recordings:
   spotify: https://open.spotify.com/episode/47XZaKwSxm7oyWwywZ1EVr
 - id: shypunov-anarchosyndicalism
   ia_id: dv-shypunov-anarchosyndicalism
+  cover: https://archive.org/download/dv-shypunov-anarchosyndicalism/cover.jpg
   title: Анархо-синдикалізм як напрям ідейно-інституційної еволюції лівого політичного
     руху
   author: Геннадій Шипунов
@@ -1111,6 +1149,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6V5c3783mSjXJwVnatKEzt
 - id: dubovyk-makhno-faces
   ia_id: dv-dubovyk-makhno-faces
+  cover: https://archive.org/download/dv-dubovyk-makhno-faces/cover.jpg
   title: 'Батрак, швец, слесарь, машинист: лица вожаков махновского движения'
   author: Анатолий Дубовик
   author_id: dubovyk
@@ -1150,6 +1189,7 @@ recordings:
   spotify: https://open.spotify.com/episode/60ZlFyyrKanHp5BP6VDDSP
 - id: zerzan-left-no-thanks
   ia_id: dv-zerzan-left-no-thanks
+  cover: https://archive.org/download/dv-zerzan-left-no-thanks/cover.jpg
   title: Левые? Спасибо, но нет
   author: Джон Зерзан
   author_id: zerzan
@@ -1162,6 +1202,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4fHKwDMBnuuLjqKo2oqjJr
 - id: ryabov-escape-as-revolt
   ia_id: dv-ryabov-escape-as-revolt
+  cover: https://archive.org/download/dv-ryabov-escape-as-revolt/cover.jpg
   title: Побег как бунт
   author: Петр Рябов
   author_id: ryabov
@@ -1175,6 +1216,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0WkBUwq9sIRXHAYjKEZAtf
 - id: ira-green-book
   ia_id: dv-ira-green-book
+  cover: https://archive.org/download/dv-ira-green-book/cover.jpg
   title: Зеленая книга ИРА
   author: null
   url: https://t.me/dilettante_voiceover/393
@@ -1199,6 +1241,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1aPPSzCT0VIKss9lzT4wxR
 - id: autonomous-action-durruti
   ia_id: dv-autonomous-action-durruti
+  cover: https://archive.org/download/dv-autonomous-action-durruti/cover.jpg
   title: Дуррути. Памяти героя
   author: Автономное действие
   author_id: avt-dejstvie
@@ -1211,6 +1254,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4ksc6PJzyq7Jl8v8eyKATl
 - id: graeber-are-you-anarchist
   ia_id: dv-graeber-are-you-anarchist
+  cover: https://archive.org/download/dv-graeber-are-you-anarchist/cover.jpg
   title: Ты Анархист? Ответ может тебя удивить
   author: Дэвид Грэбер
   author_id: graeber
@@ -1223,6 +1267,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1QNVHdbFoaALNGOct9AJxr
 - id: carson-anarchism-without-adjectives
   ia_id: dv-carson-anarchism-without-adjectives
+  cover: https://archive.org/download/dv-carson-anarchism-without-adjectives/cover.jpg
   title: Анархизм без прилагательных
   author: Кевин Карсон
   author_id: carson
@@ -1247,6 +1292,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2Cp3MVXqXh7wsSl0nd06C4
 - id: romanov-anarchy-mother-of-order
   ia_id: dv-romanov-anarchy-mother-of-order
+  cover: https://archive.org/download/dv-romanov-anarchy-mother-of-order/cover.jpg
   title: Анархия — мать порядка
   author: Илья Романов
   author_id: romanov-i
@@ -1259,6 +1305,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6kLNn2Nbt558xl4HiSLMW9
 - id: gerasimov-mystical-anarchists
   ia_id: dv-gerasimov-mystical-anarchists
+  cover: https://archive.org/download/dv-gerasimov-mystical-anarchists/cover.jpg
   title: Мистические анархисты
   author: Николай Герасимов
   author_id: gerasimov
@@ -1271,6 +1318,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5VCrbSmmbtoUUjZeilJDry
 - id: clastres-society-against-state
   ia_id: dv-clastres-society-against-state
+  cover: https://archive.org/download/dv-clastres-society-against-state/cover.jpg
   title: Общество против государства
   author: Пьер Кластр
   author_id: clastres
@@ -1367,6 +1415,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4amlMIDCBxAim4zPCYiLU5
 - id: kalinina-never-alone
   ia_id: dv-kalinina-never-alone
+  cover: https://archive.org/download/dv-kalinina-never-alone/cover.jpg
   title: Я никогда не была одна и не буду. Нас миллионы и мы всегда были неугодны
     обществу
   author: Татьяна Калинина
@@ -1391,6 +1440,7 @@ recordings:
   spotify: https://open.spotify.com/episode/2YPwHsD8E3VxftvZTEwpgC
 - id: black-grebe-sea
   ia_id: dv-black-grebe-sea
+  cover: https://archive.org/download/dv-black-grebe-sea/cover.jpg
   title: От кого мы спасаем море
   author: Черная чомга
   author_id: chernaya-chomga
@@ -1403,6 +1453,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1ryuL456vy8ba2LL4plDuN
 - id: carson-corporate-capitalism
   ia_id: dv-carson-corporate-capitalism
+  cover: https://archive.org/download/dv-carson-corporate-capitalism/cover.jpg
   title: Почему корпоративный капитализм нежизнеспособен
   author: Кевин Карсон
   author_id: carson
@@ -1416,6 +1467,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6uNCeuHKdypU745vEtZCua
 - id: glitterbomb-cooperatives
   ia_id: dv-glitterbomb-cooperatives
+  cover: https://archive.org/download/dv-glitterbomb-cooperatives/cover.jpg
   title: Коммунизация общества при помощи потребительских кооперативов
   author: Логан Мари Глиттербомб
   author_id: glitterbomb
@@ -1428,6 +1480,7 @@ recordings:
   spotify: https://open.spotify.com/episode/4uSarazNjWzOAbrPFS6eDL
 - id: watson-civilization-jet
   ia_id: dv-watson-civilization-jet
+  cover: https://archive.org/download/dv-watson-civilization-jet/cover.jpg
   title: Цивилизация подобна реактивному самолёту
   author: Дэвид Уотсон
   author_id: watson
@@ -1441,6 +1494,7 @@ recordings:
   spotify: https://open.spotify.com/episode/6JqHNcJnXvF7V3bXmB5bND
 - id: gibson-dirty-work
   ia_id: dv-gibson-dirty-work
+  cover: https://archive.org/download/dv-gibson-dirty-work/cover.jpg
   title: Кто будет делать грязную работу?
   author: Тони Гибсон
   author_id: gibson
@@ -1453,6 +1507,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5VsZEPYaP9gUogdtEC1ok9
 - id: baker-means-ends
   ia_id: dv-baker-means-ends
+  cover: https://archive.org/download/dv-baker-means-ends/cover.jpg
   title: Средства и цели
   author: Зои Бейкер
   author_id: baker
@@ -1465,6 +1520,7 @@ recordings:
   spotify: https://open.spotify.com/episode/0mCXhklJSRZcN4n7OtOrYR
 - id: wee-market-anarchism
   ia_id: dv-wee-market-anarchism
+  cover: https://archive.org/download/dv-wee-market-anarchism/cover.jpg
   title: В чем разница между рыночным анархизмом и анархо-капитализмом
   author: Келли Ви
   author_id: vi
@@ -1547,6 +1603,7 @@ recordings:
   spotify: https://open.spotify.com/episode/1c95KK6x7QfMbRCiNUtC2W
 - id: sakhnin-remember-stas
   ia_id: dv-sakhnin-remember-stas
+  cover: https://archive.org/download/dv-sakhnin-remember-stas/cover.jpg
   title: Помнить о Стасе
   author: Алексей Сахнин
   author_id: sakhnin
@@ -1596,7 +1653,7 @@ recordings:
   spotify: https://open.spotify.com/episode/7oQwAETVMcaR9fB8GB5p6A
 - id: george-zapatista-tale
   ia_id: dv-george-zapatista-tale
-  cover: https://archive.org/services/img/dv-george-zapatista-tale
+  cover: https://archive.org/download/dv-george-zapatista-tale/cover.jpg
   title: 'Сапатистская сказка: история других'
   author: Либертарий Джордж
   author_id: libertariy-george
@@ -1707,7 +1764,7 @@ recordings:
   spotify: https://open.spotify.com/episode/5ONmIyHFvLG1fFyNYwtk2U
 - id: borovoy-anarchist-manifesto
   ia_id: dv-borovoy-anarchist-manifesto
-  cover: https://archive.org/services/img/dv-borovoy-anarchist-manifesto
+  cover: https://archive.org/download/dv-borovoy-anarchist-manifesto/cover.jpg
   title: Анархический манифест
   author: Алексей Боровой
   author_id: borovoy
