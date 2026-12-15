@@ -4,6 +4,7 @@ recordings:
   author: Питер Гелдерлоос
   author_id: gelderloos
   url: https://t.me/dilettante_voiceover/171
+  date: 2023-06-19
   type: book
   status: complete
   hasChapters: true
@@ -18,6 +19,7 @@ recordings:
   author: null
   author_id: null
   url: https://t.me/dilettante_voiceover/3
+  date: 2023-02-19
   type: book
   status: complete
   hasChapters: true
@@ -43,6 +45,7 @@ recordings:
   author: Питер Гелдерлоос
   author_id: gelderloos
   url: https://t.me/dilettante_voiceover/252
+  date: 2023-09-08
   type: book
   status: complete
   hasChapters: true
@@ -56,6 +59,7 @@ recordings:
   author: Боб Блэк
   author_id: black
   url: https://t.me/dilettante_voiceover/90
+  date: 2023-04-23
   type: book
   status: complete
   topics:
@@ -68,6 +72,7 @@ recordings:
   author: Николай Дедок
   author_id: dedok
   url: https://t.me/dilettante_voiceover/346
+  date: 2024-02-04
   type: book
   status: complete
   topics:
@@ -80,6 +85,7 @@ recordings:
   author: Колин Вард
   author_id: ward
   url: https://t.me/dilettante_voiceover/517
+  date: 2026-02-21
   type: book
   status: complete
   topics:
@@ -343,6 +349,7 @@ recordings:
   author: Кевин Карсон
   author_id: carson
   url: https://t.me/dilettante_voiceover/477
+  date: 2025-10-14
   type: book_excerpt
   source: Железный кулак и тупость институций
   status: complete
@@ -377,6 +384,7 @@ recordings:
   author: Вернон Ричардс
   author_id: richards
   url: https://t.me/dilettante_voiceover/273
+  date: 2023-10-09
   type: book_excerpt
   source: Оруэлл в семейном кругу и в среде анархистов
   status: complete
@@ -390,6 +398,7 @@ recordings:
   author: Клаудия Кунц
   author_id: kunz
   url: https://t.me/dilettante_voiceover/67
+  date: 2023-04-08
   type: book_excerpt
   source: Совесть нацистов
   status: complete
@@ -565,6 +574,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/130
+  date: 2023-05-25
   type: article
   source: Akrateia
   status: complete
@@ -580,6 +590,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/227
+  date: 2023-08-08
   type: article
   source: Akrateia
   status: complete
@@ -595,6 +606,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/237
+  date: 2023-08-20
   type: article
   source: Akrateia
   status: complete
@@ -609,6 +621,7 @@ recordings:
   author: Элейн Лиидэр
   author_id: liider
   url: https://t.me/dilettante_voiceover/179
+  date: 2023-06-19
   type: article
   source: Akrateia
   status: complete
@@ -622,6 +635,7 @@ recordings:
   author: Мария Рахманинова
   author_id: rakhmaninova
   url: https://t.me/dilettante_voiceover/180
+  date: 2023-06-21
   type: article
   source: Akrateia
   status: complete
@@ -636,6 +650,7 @@ recordings:
   author: Каролин Дж. Эйхнер
   author_id: eichner
   url: https://t.me/dilettante_voiceover/183
+  date: 2023-06-23
   type: article
   source: Akrateia
   status: complete
@@ -650,6 +665,7 @@ recordings:
   author: BASF
   author_id: basf
   url: https://t.me/dilettante_voiceover/187
+  date: 2023-06-27
   type: article
   source: Akrateia
   status: complete
@@ -664,6 +680,7 @@ recordings:
   author: Вольтерина де Клер
   author_id: de-cleyre
   url: https://t.me/dilettante_voiceover/107
+  date: 2023-05-09
   type: article
   source: Akrateia
   status: complete
@@ -677,6 +694,7 @@ recordings:
   author: Валентин Горбунов
   author_id: gorbunov-v
   url: https://t.me/dilettante_voiceover/161
+  date: 2023-06-12
   type: article
   source: Akrateia
   status: complete
@@ -690,6 +708,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/265
+  date: 2023-09-15
   type: article
   source: Akrateia
   status: complete
@@ -704,6 +723,7 @@ recordings:
   title: Коллективизация в Каталонии
   author: null
   url: https://t.me/dilettante_voiceover/284
+  date: 2023-10-24
   type: article
   source: Akrateia
   status: complete
@@ -718,6 +738,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/384
+  date: 2024-05-20
   type: article
   source: Akrateia
   status: complete
@@ -731,6 +752,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/185
+  date: 2023-06-24
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -745,6 +767,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/193
+  date: 2023-07-02
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -760,6 +783,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/188
+  date: 2023-06-29
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -774,6 +798,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/208
+  date: 2023-07-14
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -788,6 +813,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/210
+  date: 2023-07-17
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -801,6 +827,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/217
+  date: 2023-07-24
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -815,6 +842,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/280
+  date: 2023-10-16
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -828,6 +856,7 @@ recordings:
   author: Бармалеи/Партизаны
   author_id: barmalei
   url: https://t.me/dilettante_voiceover/278
+  date: 2023-10-13
   type: article
   source: Бармалеи/Партизаны
   status: complete
@@ -843,6 +872,7 @@ recordings:
   author: Crimethinc
   author_id: crimethinc
   url: https://t.me/dilettante_voiceover/479
+  date: 2025-10-29
   type: article
   source: Crimethinc
   status: complete
@@ -857,6 +887,7 @@ recordings:
   author: Энтони Т. Фискелла
   author_id: fiskella
   url: https://t.me/dilettante_voiceover/229
+  date: 2023-08-09
   type: article
   source: Прочие источники
   status: complete
@@ -870,6 +901,7 @@ recordings:
   author: Гэри Снайдер
   author_id: snyder
   url: https://t.me/dilettante_voiceover/262
+  date: 2023-09-09
   type: article
   source: Прочие источники
   status: complete
@@ -882,6 +914,7 @@ recordings:
   title: 'Мифы и легенды: Че Гевара'
   author: null
   url: https://t.me/dilettante_voiceover/80
+  date: 2023-04-17
   type: article
   source: Прочие источники
   status: complete
@@ -895,6 +928,7 @@ recordings:
   author: Игорь Подшивалов
   author_id: podshivalov
   url: https://t.me/dilettante_voiceover/103
+  date: 2023-05-06
   type: article
   source: Прочие источники
   status: complete
@@ -908,6 +942,7 @@ recordings:
   title: Анархизм в Японии (о Фумико Канеко, Ито Ноэ, Кано Суга)
   author: null
   url: https://t.me/dilettante_voiceover/71
+  date: 2023-04-09
   type: article
   source: Прочие источники
   status: complete
@@ -922,6 +957,7 @@ recordings:
   title: Биография Канеко Фумико
   author: null
   url: https://t.me/dilettante_voiceover/186
+  date: 2023-06-25
   type: article
   source: Прочие источники
   status: complete
@@ -937,6 +973,7 @@ recordings:
   author: Кит Манн
   author_id: mann
   url: https://t.me/dilettante_voiceover/111
+  date: 2023-05-11
   type: article
   source: Прочие источники
   status: complete
@@ -951,6 +988,7 @@ recordings:
   author: Игорь Подшивалов
   author_id: podshivalov
   url: https://t.me/dilettante_voiceover/113
+  date: 2023-05-12
   type: article
   source: Прочие источники
   status: complete
@@ -965,6 +1003,7 @@ recordings:
   author: Ядвига Пипер-Муни
   author_id: piper-mooney
   url: https://t.me/dilettante_voiceover/123
+  date: 2023-05-18
   type: article
   source: Прочие источники
   status: complete
@@ -981,6 +1020,7 @@ recordings:
   author: Джонатан Фоер
   author_id: foer
   url: https://t.me/dilettante_voiceover/126
+  date: 2023-05-20
   type: article
   source: Прочие источники
   status: complete
@@ -995,6 +1035,7 @@ recordings:
   author: Анника Хьюгссон
   author_id: hjugsson
   url: https://t.me/dilettante_voiceover/141
+  date: 2023-06-03
   type: article
   source: Прочие источники
   status: complete
@@ -1008,6 +1049,7 @@ recordings:
   author: Брайн А. Доминик
   author_id: dominic
   url: https://t.me/dilettante_voiceover/201
+  date: 2023-07-08
   type: article
   source: Прочие источники
   status: complete
@@ -1021,6 +1063,7 @@ recordings:
   author: Денис Хромый
   author_id: khromyy
   url: https://t.me/dilettante_voiceover/191
+  date: 2023-06-30
   type: article
   source: Прочие источники
   status: complete
@@ -1034,6 +1077,7 @@ recordings:
   author: Игорь Подшивалов
   author_id: podshivalov
   url: https://t.me/dilettante_voiceover/119
+  date: 2023-05-16
   type: article
   source: Прочие источники
   status: complete
@@ -1047,6 +1091,7 @@ recordings:
   author: Олег Будницкий
   author_id: budnitsky
   url: https://t.me/dilettante_voiceover/194
+  date: 2023-07-03
   type: article
   source: Прочие источники
   status: complete
@@ -1062,6 +1107,7 @@ recordings:
   author: Джон Молтсбергер
   author_id: moltsberger
   url: https://t.me/dilettante_voiceover/62
+  date: 2023-04-02
   type: article
   source: Прочие источники
   status: complete
@@ -1076,6 +1122,7 @@ recordings:
   author: Джон Молтсбергер
   author_id: moltsberger
   url: https://t.me/dilettante_voiceover/206
+  date: 2023-07-12
   type: article
   source: Прочие источники
   status: complete
@@ -1090,6 +1137,7 @@ recordings:
   author: Сергей Нечаев
   author_id: nechaev
   url: https://t.me/dilettante_voiceover/218
+  date: 2023-07-25
   type: article
   source: Прочие источники
   status: complete
@@ -1103,6 +1151,7 @@ recordings:
   author: Международное общество «Мемориал»
   author_id: memorial
   url: https://t.me/dilettante_voiceover/240
+  date: 2023-08-27
   type: article
   source: Прочие источники
   status: complete
@@ -1116,6 +1165,7 @@ recordings:
   author: Альбер Либертад
   author_id: libertad
   url: https://t.me/dilettante_voiceover/251
+  date: 2023-09-07
   type: article
   source: Прочие источники
   status: complete
@@ -1129,6 +1179,7 @@ recordings:
   author: Генри Торо
   author_id: thoreau
   url: https://t.me/dilettante_voiceover/267
+  date: 2023-09-26
   type: article
   source: Прочие источники
   status: complete
@@ -1145,6 +1196,7 @@ recordings:
   author: Геннадій Шипунов
   author_id: shypunov
   url: https://t.me/dilettante_voiceover/315
+  date: 2023-12-09
   type: article
   source: Прочие источники
   status: complete
@@ -1158,6 +1210,7 @@ recordings:
   author: Анатолий Дубовик
   author_id: dubovyk
   url: https://t.me/dilettante_voiceover/319
+  date: 2023-12-23
   type: article
   source: Прочие источники
   status: complete
@@ -1172,6 +1225,7 @@ recordings:
   author: Лоуренс Лабади
   author_id: labadie
   url: https://t.me/dilettante_voiceover/409
+  date: 2024-08-31
   type: article
   source: Прочие источники
   status: complete
@@ -1186,6 +1240,7 @@ recordings:
   author: Лоуренс Лабади
   author_id: labadie
   url: https://t.me/dilettante_voiceover/411
+  date: 2024-09-20
   type: article
   source: Прочие источники
   status: complete
@@ -1200,6 +1255,7 @@ recordings:
   author: Джон Зерзан
   author_id: zerzan
   url: https://t.me/dilettante_voiceover/408
+  date: 2024-08-19
   type: article
   source: Прочие источники
   status: complete
@@ -1213,6 +1269,7 @@ recordings:
   author: Петр Рябов
   author_id: ryabov
   url: https://t.me/dilettante_voiceover/400
+  date: 2024-07-26
   type: article
   source: Прочие источники
   status: complete
@@ -1226,6 +1283,7 @@ recordings:
   title: Зеленая книга ИРА
   author: null
   url: https://t.me/dilettante_voiceover/393
+  date: 2024-06-29
   type: article
   source: Прочие источники
   status: complete
@@ -1240,6 +1298,7 @@ recordings:
   author: Эррико Малатеста
   author_id: malatesta
   url: https://t.me/dilettante_voiceover/383
+  date: 2024-05-14
   type: article
   source: Прочие источники
   status: complete
@@ -1253,6 +1312,7 @@ recordings:
   author: Автономное действие
   author_id: avt-dejstvie
   url: https://t.me/dilettante_voiceover/372
+  date: 2024-04-07
   type: article
   source: Прочие источники
   status: complete
@@ -1266,6 +1326,7 @@ recordings:
   author: Дэвид Грэбер
   author_id: graeber
   url: https://t.me/dilettante_voiceover/370
+  date: 2024-03-27
   type: article
   source: Прочие источники
   status: complete
@@ -1279,6 +1340,7 @@ recordings:
   author: Кевин Карсон
   author_id: carson
   url: https://t.me/dilettante_voiceover/355
+  date: 2024-02-29
   type: article
   source: Прочие источники
   status: complete
@@ -1292,6 +1354,7 @@ recordings:
   author: Вольтарина Де Клер
   author_id: de-cleyre
   url: https://t.me/dilettante_voiceover/413
+  date: 2024-10-19
   type: article
   source: Прочие источники
   status: complete
@@ -1305,6 +1368,7 @@ recordings:
   author: Илья Романов
   author_id: romanov-i
   url: https://t.me/dilettante_voiceover/343
+  date: 2024-01-28
   type: article
   source: Прочие источники
   status: complete
@@ -1318,6 +1382,7 @@ recordings:
   author: Николай Герасимов
   author_id: gerasimov
   url: https://t.me/dilettante_voiceover/341
+  date: 2024-01-22
   type: article
   source: Прочие источники
   status: complete
@@ -1331,6 +1396,7 @@ recordings:
   author: Пьер Кластр
   author_id: clastres
   url: https://t.me/dilettante_voiceover/330
+  date: 2023-12-30
   type: article
   source: Прочие источники
   status: complete
@@ -1343,6 +1409,7 @@ recordings:
   author: Макс Неттлау
   author_id: nettlau
   url: https://t.me/dilettante_voiceover/463
+  date: 2025-07-17
   type: article
   source: Прочие источники
   status: complete
@@ -1356,6 +1423,7 @@ recordings:
   author: П.А. Кропоткин
   author_id: kropotkin
   url: https://t.me/dilettante_voiceover/462
+  date: 2025-06-28
   type: article
   source: Прочие источники
   status: complete
@@ -1369,6 +1437,7 @@ recordings:
   author: П.А. Кропоткин
   author_id: kropotkin
   url: https://t.me/dilettante_voiceover/460
+  date: 2025-06-20
   type: article
   source: Прочие источники
   status: complete
@@ -1381,6 +1450,7 @@ recordings:
   author: П.А. Кропоткин
   author_id: kropotkin
   url: https://t.me/dilettante_voiceover/454
+  date: 2025-05-09
   type: article
   source: Прочие источники
   status: complete
@@ -1394,6 +1464,7 @@ recordings:
   author: П.А. Кропоткин
   author_id: kropotkin
   url: https://t.me/dilettante_voiceover/459
+  date: 2025-06-12
   type: article
   source: Прочие источники
   status: complete
@@ -1407,6 +1478,7 @@ recordings:
   author: Эмма Гольдман
   author_id: goldman
   url: https://t.me/dilettante_voiceover/457
+  date: 2025-06-01
   type: article
   source: Akrateia
   status: complete
@@ -1421,6 +1493,7 @@ recordings:
   author: Всеволод Волин
   author_id: volin
   url: https://t.me/dilettante_voiceover/456
+  date: 2025-05-22
   type: article
   source: Прочие источники
   status: complete
@@ -1436,6 +1509,7 @@ recordings:
   author: Татьяна Калинина
   author_id: kalinina
   url: https://t.me/dilettante_voiceover/452
+  date: 2025-04-26
   type: article
   source: Прочие источники
   status: complete
@@ -1449,6 +1523,7 @@ recordings:
   author: Джеймс Гильом
   author_id: guillaume
   url: https://t.me/dilettante_voiceover/442
+  date: 2025-03-07
   type: article
   source: Прочие источники
   status: complete
@@ -1461,6 +1536,7 @@ recordings:
   author: Черная чомга
   author_id: chernaya-chomga
   url: https://t.me/dilettante_voiceover/437
+  date: 2025-02-12
   type: article
   source: Прочие источники
   status: complete
@@ -1474,6 +1550,7 @@ recordings:
   author: Кевин Карсон
   author_id: carson
   url: https://t.me/dilettante_voiceover/436
+  date: 2025-02-01
   type: article
   source: Прочие источники
   status: complete
@@ -1488,6 +1565,7 @@ recordings:
   author: Логан Мари Глиттербомб
   author_id: glitterbomb
   url: https://t.me/dilettante_voiceover/431
+  date: 2025-01-17
   type: article
   source: Прочие источники
   status: complete
@@ -1501,6 +1579,7 @@ recordings:
   author: Дэвид Уотсон
   author_id: watson
   url: https://t.me/dilettante_voiceover/423
+  date: 2024-12-16
   type: article
   source: Прочие источники
   status: complete
@@ -1515,6 +1594,7 @@ recordings:
   author: Тони Гибсон
   author_id: gibson
   url: https://t.me/dilettante_voiceover/420
+  date: 2024-11-24
   type: article
   source: Прочие источники
   status: complete
@@ -1528,6 +1608,7 @@ recordings:
   author: Зои Бейкер
   author_id: baker
   url: https://t.me/dilettante_voiceover/419
+  date: 2024-11-17
   type: article
   source: Прочие источники
   status: complete
@@ -1541,6 +1622,7 @@ recordings:
   author: Келли Ви
   author_id: vi
   url: https://t.me/dilettante_voiceover/418
+  date: 2024-11-09
   type: article
   source: Прочие источники
   status: complete
@@ -1554,6 +1636,7 @@ recordings:
   author: Элизе Реклю
   author_id: reclus
   url: https://t.me/dilettante_voiceover/417
+  date: 2024-11-03
   type: article
   source: Прочие источники
   status: complete
@@ -1566,6 +1649,7 @@ recordings:
   author: Лоуренс Лабади
   author_id: labadie
   url: https://t.me/dilettante_voiceover/416
+  date: 2024-10-29
   type: article
   source: Прочие источники
   status: complete
@@ -1579,6 +1663,7 @@ recordings:
   author: Лоуренс Лабади
   author_id: labadie
   url: https://t.me/dilettante_voiceover/415
+  date: 2024-10-26
   type: article
   source: Прочие источники
   status: complete
@@ -1591,6 +1676,7 @@ recordings:
   title: Уверенность. Отвага. Родство. Доверие. Рецепт культуры безопасности
   author: Аноним
   url: https://t.me/dilettante_voiceover/486
+  date: 2025-11-26
   type: article
   source: Прочие источники
   status: complete
@@ -1604,6 +1690,7 @@ recordings:
   author: Пётр Кропоткин
   author_id: kropotkin
   url: https://t.me/dilettante_voiceover/496
+  date: 2025-12-19
   type: article
   source: Прочие источники
   status: complete
@@ -1616,6 +1703,7 @@ recordings:
   author: Станислав Маркелов
   author_id: markelov
   url: https://t.me/dilettante_voiceover/503
+  date: 2026-01-18
   type: article
   source: Прочие источники
   status: complete
@@ -1630,6 +1718,7 @@ recordings:
   author: Алексей Сахнин
   author_id: sakhnin
   url: https://t.me/dilettante_voiceover/505
+  date: 2026-01-21
   type: article
   source: Прочие источники
   status: complete
@@ -1645,6 +1734,7 @@ recordings:
   author: Павлюк Коновальчик
   author_id: konovalchyk
   url: https://t.me/dilettante_voiceover/525
+  date: 2026-03-02
   type: article
   source: Прочие источники
   status: complete
@@ -1659,6 +1749,7 @@ recordings:
   author: Леся Украинка
   author_id: ukrainka
   url: https://t.me/dilettante_voiceover/110
+  date: 2023-05-09
   type: art
   status: complete
   topics: []
@@ -1670,6 +1761,7 @@ recordings:
   author: Саша «Нефор»
   author_id: nefor
   url: https://t.me/dilettante_voiceover/139
+  date: 2023-05-31
   type: art
   status: complete
   topics: []
@@ -1681,6 +1773,7 @@ recordings:
   author: Либертарий Джордж
   author_id: libertariy-george
   url: https://t.me/dilettante_voiceover/167
+  date: 2023-06-17
   type: art
   status: complete
   topics: []
@@ -1692,6 +1785,7 @@ recordings:
   author: Хулио Кортасар
   author_id: cortazar
   url: https://t.me/dilettante_voiceover/203
+  date: 2023-07-11
   type: art
   status: complete
   topics: []
@@ -1703,6 +1797,7 @@ recordings:
   author: Братья Гордины
   author_id: gordiny
   url: https://t.me/dilettante_voiceover/354
+  date: 2024-02-23
   type: art
   status: complete
   topics: []
@@ -1714,6 +1809,7 @@ recordings:
   author: Лолита Агамалова
   author_id: agamalova
   url: https://t.me/dilettante_voiceover/452
+  date: 2025-04-26
   type: art
   status: complete
   topics:
@@ -1730,6 +1826,7 @@ recordings:
   - lord
   - jordan
   url: https://t.me/dilettante_voiceover/448
+  date: 2023-08-05
   type: art
   hasChapters: true
   status: complete
@@ -1754,6 +1851,7 @@ recordings:
   author: Нестор Махно
   author_id: makhno
   url: https://t.me/dilettante_voiceover/226
+  date: 2024-04-27
   type: history
   status: complete
   topics:
@@ -1780,6 +1878,7 @@ recordings:
   author: С.А. Иванова-Борейшо
   author_id: ivanova-boreysho
   url: https://t.me/dilettante_voiceover/363
+  date: 2024-03-19
   type: history
   status: complete
   topics:
@@ -1792,6 +1891,7 @@ recordings:
   author: Алексей Боровой
   author_id: borovoy
   url: https://t.me/dilettante_voiceover/337
+  date: 2024-01-10
   type: history
   status: complete
   topics:
