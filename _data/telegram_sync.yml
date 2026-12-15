@@ -1,8 +1,3 @@
-# Last Telegram post the sync has processed. Posts after it are picked up
-# on the next run. Lower it to re-check older posts.
-last_message_id: 537
-# true: sync the site only, without uploading audio to Internet Archive
-# (archive.org flagged the uploads as spam on 2026-12-15). Set to false once
-# archive.org allows uploads again; the next run then uploads the audio of
-# everything synced in the meantime.
+last_message_id: 592
 ia_paused: true
+ia_backfill_from: 537
