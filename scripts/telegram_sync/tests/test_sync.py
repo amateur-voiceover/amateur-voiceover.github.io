@@ -43,7 +43,15 @@ def site_copy(tmp_path):
     root = tmp_path / "site"
     shutil.copytree(os.path.join(REPO, "_data"), root / "_data")
     (root / "_recordings").mkdir()
-    return SiteData(str(root), "dilettante_voiceover")
+    site = SiteData(str(root), "dilettante_voiceover")
+    # Tests replay real posts after #537, so drop what the live sync already added.
+    post_no = lambda url: int(str(url or "/0").rsplit("/", 1)[-1] or 0) if "t.me/" in str(url) else 0
+    site.recordings["recordings"] = [r for r in site.recs if post_no(r.get("url")) <= 537]
+    for r in site.recs:
+        if r.get("chapters"):
+            r["chapters"] = [c for c in r["chapters"] if post_no(c.get("url")) <= 537]
+    site.episodes["episodes"] = [e for e in site.episodes["episodes"] if post_no(e.get("guid")) <= 537]
+    return site
 
 
 def audio(msg_id, title, size=1000, duration=60):
@@ -56,7 +64,7 @@ def test_album_of_book_chapters(tmp_path):
     episodes_before = len(site.episodes["episodes"])
     ups = site.plan_post({
         "date": "2026-12-15T09:00:00+00:00",
-        "caption": "привет!\n\n#либератная_педагогика\n\nтгк: дилетантская озвучка",
+        "caption": "привет!\nмы начали озвучивать одну из базовых книг\n\n#либератная_педагогика\n\nтгк: дилетантская озвучка",
         "audios": [audio(540, "Иван Иллич – Освобождение от школ — введение"),
                    audio(541, "Иван Иллич – Освобождение от школ — предисловие")],
     })
@@ -228,3 +236,20 @@ def test_site_only_mode_then_backfill(tmp_path):
     journey = next(r for r in site.recs if r["id"] == "astashin-journey")
     assert sum(c["url"].endswith("/559") for c in journey["chapters"]) == 1
     assert len(site.episodes["episodes"]) == episodes_before + 2
+
+
+def test_multi_part_without_start_is_excerpt_and_known_work_split(tmp_path):
+    site = site_copy(tmp_path)
+    site.plan_post({
+        "date": "2026-11-30T08:46:00+00:00",
+        "caption": 'Романы "Флатландия", "Сферландия" написаны от лица геометрических фигур',
+        "audios": [{**audio(588, "Флатландия. Об учении наших жрецов."), "performer": "Эдвин Э. Эббот"},
+                   {**audio(589, "Сферландия-- Фокус"), "performer": "Дионис Бюргер"}],
+    })
+    flat = next(r for r in site.recs if r["title"] == "Флатландия")
+    sphere = next(r for r in site.recs if r["title"] == "Сферландия")
+    assert flat["type"] == sphere["type"] == "book_excerpt"
+    assert flat["chapters"] == [{"title": "Об учении наших жрецов", "url": "https://t.me/dilettante_voiceover/588"}]
+    # Topic lists are separate objects, so the YAML has no &id001 anchors.
+    site.save()
+    assert "&id" not in open(site.paths["recordings"], encoding="utf-8").read()

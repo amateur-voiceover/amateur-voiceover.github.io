@@ -20,9 +20,11 @@ from urllib.parse import quote
 import yaml
 
 from parse import (clean_caption, find_author_id, find_recording, hashtags,
-                   make_id, normalize, quoted_title, split_audio_title)
+                   make_id, normalize, quoted_title, split_audio_title,
+                   split_known_work)
 
 DEFAULT_SOURCE = "Прочие источники"
+_STARTS_BOOK = re.compile(r"\b(начали|начинаем|начнём|начнем)\b[^.!?\n]{0,40}\b(озвуч|читать|запис)", re.IGNORECASE)
 
 
 def load_yaml(path, default=None):
@@ -32,9 +34,15 @@ def load_yaml(path, default=None):
         return yaml.safe_load(f)
 
 
+class _NoAliasDumper(yaml.SafeDumper):
+    """Never write &id001 / *id001 anchors for lists shared between entries."""
+    def ignore_aliases(self, data):
+        return True
+
+
 def dump_yaml(path, data):
     with open(path, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, allow_unicode=True, sort_keys=False, width=80)
+        yaml.dump(data, f, Dumper=_NoAliasDumper, allow_unicode=True, sort_keys=False, width=80)
 
 
 def ia_filename(msg_id, title, ext):
@@ -110,6 +118,8 @@ class SiteData:
         groups = {}
         for audio in post["audios"]:
             author, work, part = split_audio_title(audio.get("title"), audio.get("performer"))
+            if work and not part:
+                work, part = split_known_work(work, caption)
             if not work:
                 # Only a chapter name, such as "1. Предисловие": name the work
                 # after the caption's quoted title and flag it for a check.
@@ -129,6 +139,9 @@ class SiteData:
                 rid = make_id(author, work, {r["id"] for r in self.recs})
                 author_id = find_author_id(self.authors, author)
                 has_parts = any(part for _, part in items)
+                # A post that starts a book ("мы начали озвучивать…") is a book in
+                # progress; other multi-part posts are excerpts from a book.
+                in_progress = has_parts and bool(_STARTS_BOOK.search(caption))
                 rec = {
                     "id": rid,
                     "title": work,
@@ -138,13 +151,13 @@ class SiteData:
                     # Publication day for «Новое на сайте». A date object, so the
                     # YAML has a plain date like every other `date:` field.
                     "date": datetime.date.fromisoformat(post["date"][:10]),
-                    "type": "book" if has_parts else "article",
-                    "status": "in_progress" if has_parts else None,
+                    "type": ("book" if in_progress else "book_excerpt") if has_parts else "article",
+                    "status": "in_progress" if in_progress else None,
                 }
                 if not has_parts:
                     rec["source"] = DEFAULT_SOURCE
                 rec.update({
-                    "topics": topics,
+                    "topics": list(topics),
                     "spotify": None,
                     "ia_id": None if skip_ia else f"dv-{rid}",
                     "cover": None,

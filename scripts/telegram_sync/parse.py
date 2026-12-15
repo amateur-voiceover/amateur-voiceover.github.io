@@ -70,6 +70,24 @@ def split_audio_title(raw, performer=None):
     return author, work, part
 
 
+def quoted_titles(text):
+    """All quoted names in a caption."""
+    return [next(g for g in m.groups() if g) for m in
+            re.finditer(r"«([^»]{3,120})»|“([^”]{3,120})”|\"([^\"]{3,120})\"", text or "")]
+
+
+def split_known_work(work, caption):
+    """'Флатландия. Об учении наших жрецов.' -> ('Флатландия', 'Об учении наших жрецов')
+    when the caption names «Флатландия» as a work. Otherwise (work, None)."""
+    if not work or ". " not in work:
+        return work, None
+    names = {normalize(q) for q in quoted_titles(caption)}
+    left, rest = work.split(". ", 1)
+    if normalize(left) in names and rest.strip(" ."):
+        return left.strip(), rest.strip(" .")
+    return work, None
+
+
 def quoted_title(text):
     """First quoted name in a caption, e.g. «Освобождение от школ»."""
     m = re.search(r"«([^»]{3,120})»|“([^”]{3,120})”|\"([^\"]{3,120})\"", text or "")
