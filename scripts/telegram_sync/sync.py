@@ -89,8 +89,10 @@ async def read_posts(client, channel, after_id, min_age, bot=False):
 
 def ia_upload(up, path, keys):
     import internetarchive
-    kwargs = dict(access_key=keys[0], secret_key=keys[1], checksum=True,
-                  retries=10, retries_sleep=30, verbose=True)
+    # checksum=True skips files already in the item, so re-runs are cheap.
+    kwargs = dict(checksum=True, retries=10, retries_sleep=30, verbose=True)
+    if all(keys):  # otherwise the `ia configure` login on this computer is used
+        kwargs.update(access_key=keys[0], secret_key=keys[1])
     if up["new_item"]:
         kwargs["metadata"] = up["metadata"]
     responses = internetarchive.upload(up["ia_id"], files={up["filename"]: path}, **kwargs)
@@ -102,6 +104,9 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--report", default="telegram_sync_report.md")
+    ap.add_argument("--upload-only", action="store_true",
+                    help="upload the audio of posts synced while Internet Archive was paused, "
+                         "and change no site files (for running on your own computer)")
     ap.add_argument("--dry-run", action="store_true",
                     help="read Telegram and show what would change, without downloading or uploading")
     args = ap.parse_args()
@@ -116,15 +121,18 @@ async def main():
     # ia_paused: true in _data/telegram_sync.yml syncs the site only (for when
     # Internet Archive refuses uploads). Once it is set back to false, the next
     # run goes over the posts synced meanwhile again and uploads their audio.
-    skip_ia = bool(site.state.get("ia_paused"))
-    if skip_ia:
+    skip_ia = bool(site.state.get("ia_paused")) and not args.upload_only
+    if args.upload_only:
+        after_id = min(after_id, int(site.state.get("ia_backfill_from", after_id)))
+        print(f"Upload only, from #{after_id}; site files stay unchanged")
+    elif skip_ia:
         site.state.setdefault("ia_backfill_from", after_id)
         print("Internet Archive paused: syncing the site only")
     elif site.state.get("ia_backfill_from") is not None:
         after_id = min(after_id, int(site.state.pop("ia_backfill_from")))
         print(f"Uploading audio of posts synced while Internet Archive was paused, from #{after_id}")
     keys = (os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY"))
-    if not args.dry_run and not skip_ia and not all(keys):
+    if not args.dry_run and not skip_ia and not args.upload_only and not all(keys):
         sys.exit("IA_ACCESS_KEY and IA_SECRET_KEY are required")
 
     bot_token = os.environ.get("TG_BOT_TOKEN")
@@ -137,7 +145,10 @@ async def main():
         posts = await read_posts(client, channel, after_id, min_age, bot=bool(bot_token))
         print(f"{len(posts)} new post(s) after #{after_id}")
         with tempfile.TemporaryDirectory() as tmp:
+            last_synced = int(site.state.get("last_message_id") or 0)
             for post in posts:
+                if args.upload_only and post["msgs"][0].id > last_synced:
+                    break  # not on the site yet: the regular sync handles it
                 by_id = {m.id: m for m in post["msgs"]}
                 audios = [a for a in (audio_of(m) for m in post["msgs"]) if a]
                 if args.dry_run:
@@ -166,7 +177,7 @@ async def main():
                                 os.remove(thumb)
                 # Advance after each post, so a failure later keeps finished work.
                 site.state["last_message_id"] = post["msgs"][-1].id
-                if not args.dry_run:
+                if not args.dry_run and not args.upload_only:
                     site.save()
 
     if site.report and skip_ia:

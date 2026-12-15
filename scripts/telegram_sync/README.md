@@ -32,6 +32,18 @@
 
 Проверка: **Actions → Telegram sync → Run workflow** с галочкой *dry run* — покажет в логе, что было бы сделано, ничего не загружая.
 
+## Если Internet Archive не принимает загрузки с GitHub
+
+archive.org может счесть загрузки с серверов GitHub спамом. Тогда:
+
+1. В `_data/telegram_sync.yml` стоит `ia_paused: true` — синхронизация продолжает добавлять посты на сайт, только без аудио.
+2. Аудио загружается со своего компьютера (нужен вход `ia configure`, как для обычной загрузки из терминала):
+   ```bash
+   bash scripts/telegram_sync/upload_local.sh
+   ```
+   Скрипт спросит `TG_API_ID`, `TG_API_HASH`, `TG_BOT_TOKEN` (те же, что в секретах GitHub), скачает из Telegram аудио постов, которые уже на сайте, и загрузит их в элементы `dv-*`. Файлы сайта он не меняет; повторный запуск пропускает уже загруженное.
+3. Затем поставить `ia_paused: false`. Следующая синхронизация увидит, что файлы уже на Internet Archive, ничего не загружая повторно, и добавит плееры и эпизоды подкаста.
+
 ## Переезд подкаста на свой фид
 
 1. **Actions → Import old podcast feed → Run workflow**, указать текущий RSS (Spotify for Creators → Settings → Availability). Откроется PR, который переносит все старые эпизоды с их исходными GUID в `_data/episodes.yml` и данные шоу в `_data/podcast.yml`. Смержить.
