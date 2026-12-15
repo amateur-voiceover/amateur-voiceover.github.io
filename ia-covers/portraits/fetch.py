@@ -1,6 +1,6 @@
 """Download the public-domain author portraits listed in pick.json from Wikimedia Commons."""
 import json, os, time, urllib.parse, urllib.request
-UA = {"User-Agent": "GenericCoverTool/0.1"}
+UA = {"User-Agent": "DilettanteVoiceoverCovers/0.1 (https://amateur-voiceover.github.io/)"}
 here = os.path.dirname(__file__)
 pick = json.load(open(os.path.join(here, "pick.json")))
 files = sorted(set(pick.values()))
