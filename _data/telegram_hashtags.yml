@@ -1,0 +1,23 @@
+# Hashtags in Telegram posts -> topic ids from topics.yml.
+# A hashtag that matches a topic id (with _ instead of -) needs no line here.
+# Hashtags missing from this list are listed in the sync pull request.
+hashtags:
+  либертарная_педагогика: anarchist-pedagogy
+  либератная_педагогика: anarchist-pedagogy
+  анархическая_педагогика: anarchist-pedagogy
+  история: history
+  ликбез: likbez
+  махновщина: makhno
+  тюрьма: prison
+  репрессии: prison
+  феминизм: feminism
+  экология: ecology
+  экономика: economy
+  труд: labor
+  антимилитаризм: antimilitarism
+  антифашизм: antifascism
+  беларусь: belarus
+  права_животных: animal-rights
+  освобождение_животных: animal-rights
+  сопротивление: resistance
+  япония: japan

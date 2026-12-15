@@ -61,6 +61,10 @@
       source: "Crimethinc"
 ```
 
+## Автоматическая публикация из Telegram
+
+Новые аудио из канала подхватываются сами и приходят пулл-реквестом, см. [scripts/telegram_sync/README.md](scripts/telegram_sync/README.md).
+
 ## Как это сделано
 
 Сайт работает на [Jekyll](https://jekyllrb.com/) и хостится на GitHub Pages. Пуш в ветку `main` автоматически обновляет сайт.

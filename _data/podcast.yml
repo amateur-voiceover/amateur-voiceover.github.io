@@ -1,0 +1,7 @@
+# Show details for /podcast.xml. import_feed.py fills in whatever is empty
+# from the current feed (cover image, owner, categories).
+title: Дилетантская озвучка
+description: DIY — озвучка на диване, преимущественно работ, связанных с анархизмом
+author: Дилетантская озвучка
+language: ru
+explicit: 'false'
