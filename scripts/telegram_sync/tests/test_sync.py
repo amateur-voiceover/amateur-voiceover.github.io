@@ -124,3 +124,63 @@ def test_existing_recording_gets_new_chapter(tmp_path):
     rec = next(r for r in site.recs if r["id"] == "golodnaya-step")
     assert rec["chapters"][-1] == {"title": "Глава 7", "url": "https://t.me/dilettante_voiceover/600"}
     assert ups[0]["ia_id"] == "dv-golodnaya-step" and not ups[0]["new_item"]
+
+
+def test_real_title_formats():
+    # Chapter written into the title without a dash.
+    assert split_audio_title("Искусство быть неподвластным. Глава 3, ч.1", "Джеймс Скотт") == (
+        "Джеймс Скотт", "Искусство быть неподвластным", "Глава 3, ч.1")
+    assert split_audio_title(" Воспоминания. Глава 11", "Луиза Мишель") == (
+        "Луиза Мишель", "Воспоминания", "Глава 11")
+    # The collective's own name in the performer tag is not an author.
+    assert split_audio_title("Путешествие по местам лишения Глава 10", "Дилетантская Озвучка") == (
+        None, "Путешествие по местам лишения", "Глава 10")
+    assert split_audio_title("Хакерский манифест – Класс", "антитруд.") == (
+        "антитруд", "Хакерский манифест", "Класс")
+    # A numbered chapter with no work title.
+    assert split_audio_title("1. Предисловие переводчика", None) == (
+        None, None, "1. Предисловие переводчика")
+    # Plain essay titles stay whole.
+    assert split_audio_title("Вегетарианский выбор что-то меняет?", "Брайан Томасик") == (
+        "Брайан Томасик", "Вегетарианский выбор что-то меняет?", None)
+
+
+def test_chapters_join_existing_books(tmp_path):
+    site = site_copy(tmp_path)
+    before = len(site.recs)
+    site.plan_post({"date": "2026-10-01T00:00:00+00:00", "caption": "",
+                    "audios": [{**audio(559, "Путешествие по местам лишения Глава 10"),
+                                "performer": "Дилетантская Озвучка"}]})
+    site.plan_post({"date": "2026-10-02T00:00:00+00:00", "caption": "",
+                    "audios": [{**audio(549, "Искусство быть неподвластным. Глава 3, ч.1"),
+                                "performer": "Джеймс Скотт"}]})
+    assert len(site.recs) == before
+    rec = next(r for r in site.recs if r["id"] == "astashin-journey")
+    assert rec["chapters"][-1]["title"] == "Глава 10"
+
+
+def test_repost_of_single_recording_is_skipped(tmp_path):
+    site = site_copy(tmp_path)
+    episodes_before = len(site.episodes["episodes"])
+    ups = site.plan_post({"date": "2026-10-01T00:00:00+00:00", "caption": "перезалив",
+                          "audios": [audio(548, "Десять бесед об анархизме")]})
+    assert ups == []
+    assert len(site.episodes["episodes"]) == episodes_before
+    assert any("Уже на сайте" in line for line in site.report)
+
+
+def test_numbered_chapters_take_work_from_caption(tmp_path):
+    site = site_copy(tmp_path)
+    site.plan_post({"date": "2026-10-01T00:00:00+00:00",
+                    "caption": "Озвучка книги «Сапатистский словарь»",
+                    "audios": [audio(552, "1. Предисловие переводчика"),
+                               audio(553, "2. Словарь сапатистской реальности")]})
+    rec = site.recs[0]
+    assert rec["title"] == "Сапатистский словарь"
+    assert len(rec["chapters"]) == 2
+    assert any("взято из текста поста" in line for line in site.report)
+
+
+def test_spaced_hyphen_kept_when_author_tagged():
+    assert split_audio_title("Песня про рыбок - анархисток", "Вымышленный театр") == (
+        "Вымышленный театр", "Песня про рыбок - анархисток", None)

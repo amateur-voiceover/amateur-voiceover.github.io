@@ -19,7 +19,7 @@ from urllib.parse import quote
 import yaml
 
 from parse import (clean_caption, find_author_id, find_recording, hashtags,
-                   make_id, normalize, split_audio_title)
+                   make_id, normalize, quoted_title, split_audio_title)
 
 DEFAULT_SOURCE = "Прочие источники"
 
@@ -106,7 +106,10 @@ class SiteData:
         for audio in post["audios"]:
             author, work, part = split_audio_title(audio.get("title"), audio.get("performer"))
             if not work:
-                work = audio.get("title") or f"Запись {audio['msg_id']}"
+                # Only a chapter name, such as "1. Предисловие": name the work
+                # after the caption's quoted title and flag it for a check.
+                work = quoted_title(caption) or f"Без названия (пост {post['audios'][0]['msg_id']})"
+                audio["work_guessed"] = True
             key = (normalize(author), normalize(work))
             groups.setdefault(key, {"author": author, "work": work, "items": []})
             groups[key]["items"].append((audio, part))
@@ -153,7 +156,15 @@ class SiteData:
                     checks.append(f"автора «{author}» нет в authors.yml")
                 if not topics:
                     checks.append("нет тегов")
+                if any(a.get("work_guessed") for a, _ in items):
+                    checks.append("в названиях файлов нет названия произведения, оно взято из текста поста")
                 headline = f"**Новая запись** «{work}»" + (f" — {author}" if author else "")
+            elif "chapters" not in rec and not any(part for _, part in items):
+                # The same single recording again: a re-post, not new content.
+                self.report.append(
+                    f"- **Уже на сайте**, пропущено: «{rec['title']}» (`{rec['id']}`), "
+                    + ", ".join(f"[пост]({self.post_url(a['msg_id'])})" for a, _ in items))
+                continue
             else:
                 new_item = not rec.get("ia_id")
                 if new_item:
