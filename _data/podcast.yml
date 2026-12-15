@@ -1,7 +1,11 @@
-# Show details for /podcast.xml. import_feed.py fills in whatever is empty
-# from the current feed (cover image, owner, categories).
 title: Дилетантская озвучка
 description: DIY — озвучка на диване, преимущественно работ, связанных с анархизмом
-author: Дилетантская озвучка
+link: https://amateur-voiceover.github.io/
 language: ru
+author: Дилетантская озвучка
+image: https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/38260371/38260371-1689264301940-e8445838235c2.jpg
 explicit: 'false'
+owner_name: Чтец Дилетант
+owner_email: diletant_reader@proton.me
+categories:
+- Society & Culture
