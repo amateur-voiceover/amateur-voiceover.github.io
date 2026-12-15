@@ -12,6 +12,7 @@ A post looks like:
       ],
     }
 """
+import datetime
 import os
 import re
 from urllib.parse import quote
@@ -130,6 +131,9 @@ class SiteData:
                     "author": author,
                     "author_id": author_id,
                     "url": first_url,
+                    # Publication day for «Новое на сайте». A date object, so the
+                    # YAML has a plain date like every other `date:` field.
+                    "date": datetime.date.fromisoformat(post["date"][:10]),
                     "type": "book" if has_parts else "article",
                     "status": "in_progress" if has_parts else None,
                 }

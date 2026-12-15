@@ -66,6 +66,7 @@ def test_album_of_book_chapters(tmp_path):
     assert rec["topics"] == ["anarchist-pedagogy"]
     assert [c["title"] for c in rec["chapters"]] == ["введение", "предисловие"]
     assert rec["url"] == "https://t.me/dilettante_voiceover/540"
+    assert str(rec["date"]) == "2026-12-15"
     assert [u["new_item"] for u in ups] == [True, False]
     assert {u["ia_id"] for u in ups} == {"dv-illich-osvobozhdenie-ot-shkol"}
     assert ups[0]["cover"] and not ups[1]["cover"]
@@ -78,9 +79,12 @@ def test_album_of_book_chapters(tmp_path):
     })
     assert site.recs[0]["id"] == "illich-osvobozhdenie-ot-shkol"
     assert len(site.recs[0]["chapters"]) == 3
+    assert str(site.recs[0]["date"]) == "2026-12-15"  # stays the first publication day
     assert ups[0]["new_item"] is False
 
     site.save()
+    text = open(site.paths["recordings"], encoding="utf-8").read()
+    assert "date: 2026-12-15\n" in text  # a plain YAML date, not a quoted string
     data = yaml.safe_load(open(site.paths["recordings"], encoding="utf-8"))
     assert data["recordings"][0]["id"] == "illich-osvobozhdenie-ot-shkol"
     assert os.path.exists(os.path.join(site.root, "_recordings", "illich-osvobozhdenie-ot-shkol.md"))
@@ -184,3 +188,18 @@ def test_numbered_chapters_take_work_from_caption(tmp_path):
 def test_spaced_hyphen_kept_when_author_tagged():
     assert split_audio_title("Песня про рыбок - анархисток", "Вымышленный театр") == (
         "Вымышленный театр", "Песня про рыбок - анархисток", None)
+
+
+def test_backfill_dates_fills_only_missing(tmp_path):
+    from backfill_dates import post_ids, apply_dates
+    recs = [
+        {"id": "a", "url": "https://t.me/dilettante_voiceover/10"},
+        {"id": "b", "url": "https://t.me/dilettante_voiceover/20", "date": "2020-01-01"},
+        {"id": "c", "url": None},
+        {"id": "d", "url": "https://t.me/other_channel/30"},
+    ]
+    assert post_ids(recs, "dilettante_voiceover") == {"a": 10}
+    import datetime
+    changed = apply_dates(recs, {"a": datetime.date(2021, 5, 6)})
+    assert changed == ["a"]
+    assert str(recs[0]["date"]) == "2021-05-06" and recs[1]["date"] == "2020-01-01"

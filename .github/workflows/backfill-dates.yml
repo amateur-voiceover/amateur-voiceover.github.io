@@ -1,0 +1,47 @@
+name: Backfill recording dates
+
+# One-off: reads the date of each recording's Telegram post and opens a pull
+# request that adds `date:` to recordings that don't have one. The dates feed
+# the «Новое на сайте» block. Uses the same secrets as Telegram sync.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: bot/backfill-dates
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/telegram_sync/requirements.txt
+
+      - run: pip install -r scripts/telegram_sync/requirements.txt
+
+      - name: Read post dates from Telegram
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+        run: python scripts/telegram_sync/backfill_dates.py --root . --report telegram_sync_report.md
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/open-sync-pr.sh "$BRANCH" "Даты публикации записей" \
+            telegram_sync_report.md "Даты публикации записей из Telegram" \
+            "Даты публикации из постов Telegram. После мержа блок «Новое на сайте» покажет самые свежие записи."

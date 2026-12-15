@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Commit changes on $BRANCH, push, and open (or update) its pull request.
-# Args: branch, PR title, report file (body text), commit message.
+# Args: branch, PR title, report file (body text), commit message,
+# and optionally the opening line of a new PR's body.
 #
 # The commit is made through the GitHub API rather than `git push`, because
 # commits created that way with the workflow token are signed by GitHub, and
 # the main branch only accepts signed commits.
 set -euo pipefail
 BRANCH="$1"; TITLE="$2"; REPORT="$3"; MESSAGE="$4"
+INTRO="${5:-Новые записи из Telegram. Аудио уже загружено на Internet Archive; после мержа они появятся на сайте и в подкасте. Проверь угаданные типы, теги и авторов, поправь прямо в этой ветке и мержи.}"
 REPO="$GITHUB_REPOSITORY"
 
 if [ ! -s "$REPORT" ]; then
@@ -55,7 +57,7 @@ RUN_URL="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
 PR=$(gh api "repos/$REPO/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$BRANCH" --jq '.[0].number // empty')
 if [ -z "$PR" ]; then
   BODY="$(printf '%s\n\n%s\n\n_[Запуск](%s)_\n' \
-    'Новые записи из Telegram. Аудио уже загружено на Internet Archive; после мержа они появятся на сайте и в подкасте. Проверь угаданные типы, теги и авторов, поправь прямо в этой ветке и мержи.' \
+    "$INTRO" \
     "$REPORT_TEXT" "$RUN_URL")"
   gh api "repos/$REPO/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -f body="$BODY" --jq .html_url
 else
