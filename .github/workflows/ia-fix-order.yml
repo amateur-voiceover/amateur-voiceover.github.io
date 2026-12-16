@@ -1,0 +1,24 @@
+name: IA fix chapter order (one-off)
+on:
+  push:
+    branches: [claude/project-thread-5j2rkd]
+    paths: [.github/workflows/ia-fix-order.yml, scripts/telegram_sync/fix_ia_order.py]
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/telegram_sync/requirements.txt requests
+      - env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: python scripts/telegram_sync/fix_ia_order.py

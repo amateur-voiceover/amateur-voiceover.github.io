@@ -51,6 +51,67 @@ def ia_filename(msg_id, title, ext):
     return f"{msg_id:05d} {safe}{ext or '.mp3'}"
 
 
+_NUM_PREFIX = re.compile(r"^(\d+)([-_. ])")
+
+
+def _underscored(text):
+    text = re.sub(r"[^\w\s\-.()—–]+", "", text or "", flags=re.UNICODE)
+    return re.sub(r"\s+", "_", text.strip(" .")) or "audio"
+
+
+def name_in_existing_item(existing, default, title, author, part):
+    """File name for a new file in an Internet Archive item made by hand.
+
+    archive.org's player lists an item's files by name, so a new chapter has to
+    follow the naming already in the item to land after the earlier ones:
+    "10-Автор_Название_10_глава.mp3" after "09-…", or "Общее_начало_—_Глава_5"
+    after "Общее_начало_—_Глава_4". Items the sync created itself keep the
+    post-number names (00559 …), which already sort by post.
+    """
+    mp3s = sorted(n for n in existing if n.lower().endswith(".mp3"))
+    if not mp3s:
+        return default
+    ext = os.path.splitext(default)[1] or ".mp3"
+    prefixes = [_NUM_PREFIX.match(n) for n in mp3s]
+    if all(m and len(m.group(1)) == 5 and m.group(2) == " " for m in prefixes):
+        return default
+    numbered = [m for m in prefixes if m]
+    if numbered:
+        top = max(numbered, key=lambda m: int(m.group(1)))
+        width = len(top.group(1))
+        n = int(top.group(1)) + 1
+        return f"{n:0{width}d}-{_underscored(' '.join(filter(None, [author, title])))}{ext}"
+    stems = [os.path.splitext(n)[0] for n in mp3s]
+    common = os.path.commonprefix(stems)
+    if part and len(common) >= 8:
+        rest = stems[-1][len(common):]
+        sep = re.match(r"[\W_]*", rest).group(0) or "_"
+        return f"{common}{sep}{_underscored(part.replace(',', ''))}{ext}"
+    return f"{_underscored(' '.join(filter(None, [author, title])))}{ext}"
+
+
+def item_metadata(rec, post_url, channel_url):
+    """Metadata for a new item, in the form of the items uploaded by hand
+    from the CSV, which archive.org accepted (a short description, subjects,
+    CC BY-SA, the post as external-identifier)."""
+    who = f" — {rec['author']}" if rec.get("author") else ""
+    return {
+        "title": rec["title"],
+        "creator": rec.get("author") or "Дилетантская озвучка",
+        "description": (
+            f"Аудиоверсия «{rec['title']}»{who}. Озвучено каналом "
+            f'<a href="{channel_url}">Дилетантская озвучка</a>. '
+            f'Оригинальная публикация: <a href="{post_url}">{post_url}</a>'),
+        "external-identifier": post_url,
+        "mediatype": "audio",
+        "collection": "opensource_audio",  # where the dv-* items live (community audio)
+        "language": "rus",
+        "licenseurl": "http://creativecommons.org/licenses/by-sa/4.0/",
+        "subject": "; ".join(["anarchism", "audiobook", "Дилетантская озвучка",
+                              "dilettante voiceover"] + list(rec.get("topics") or [])),
+    }
+
+
 def ia_download_url(ia_id, filename):
     return f"https://archive.org/download/{ia_id}/{quote(filename)}"
 
@@ -223,16 +284,16 @@ class SiteData:
                     "filename": filename,
                     "new_item": new_item,
                     "cover": new_item and not rec.get("cover"),
-                    "metadata": {
-                        "title": rec["title"],
+                    "metadata": item_metadata(rec, first_url, f"https://t.me/{self.channel}"),
+                    # Per file, so the player shows the chapter, its author and order.
+                    "file_metadata": {
+                        "title": audio.get("title") or rec["title"],
                         "creator": rec.get("author") or "Дилетантская озвучка",
-                        "description": description or rec["title"],
-                        "mediatype": "audio",
-                        "collection": "opensource_audio",  # where the dv-* items live (community audio)
-                        "language": "rus",
-                        "licenseurl": "http://unlicense.org/",
-                        "source": first_url,
                     },
+                    "name_title": " ".join(filter(None, [rec["title"], part])),
+                    "author": rec.get("author"),
+                    "part": part,
+                    "guid": url,
                 })
                 if uploads[-1]["cover"]:
                     rec["cover"] = f"https://archive.org/download/{rec['ia_id']}/cover.jpg"

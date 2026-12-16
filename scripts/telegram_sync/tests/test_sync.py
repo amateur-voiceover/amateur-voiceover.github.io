@@ -284,3 +284,26 @@ def test_recording_edited_on_site_is_still_found_by_its_posts(tmp_path):
     before = len(site.recs)
     site.plan_post(post, skip_new_items=True)
     assert len(site.recs) == before
+
+
+def test_new_files_follow_the_naming_of_hand_made_items():
+    from site_update import name_in_existing_item, item_metadata
+    astashin = [f"0{i}-Иван_Асташин_Путешествие_по_местам_лишения_{i}_глава.mp3" for i in range(1, 10)]
+    astashin += [f"{i}-Иван_Асташин_Путешествие_по_местам_лишения_глава_{i}.mp3" for i in range(10, 15)]
+    astashin += ["Astashin_cover.png"]
+    name = name_in_existing_item(astashin, "00600 x.mp3", "Путешествие по местам лишения Глава 15",
+                                 "Иван Асташин", "Глава 15")
+    assert name == "15-Иван_Асташин_Путешествие_по_местам_лишения_Глава_15.mp3"
+    scott = ["Джеймс_Скотт_Искусство_быть_неподвластным.mp3",
+             "Джеймс_Скотт_Искусство_быть_неподвластным_—_Глава_1_Часть_1.mp3",
+             "Джеймс_Скотт_Искусство_быть_неподвластным_—_Глава_4_Часть_2.mp3"]
+    name = name_in_existing_item(scott, "00600 x.mp3", "Искусство быть неподвластным Глава 5, ч.1",
+                                 "Джеймс Скотт", "Глава 5, ч.1")
+    assert name == "Джеймс_Скотт_Искусство_быть_неподвластным_—_Глава_5_ч.1.mp3"
+    assert name > max(scott)
+    # Items the sync made itself keep the post-number names.
+    assert name_in_existing_item(["00559 a.mp3", "00560 b.mp3"], "00600 c.mp3", "c", None, None) == "00600 c.mp3"
+    meta = item_metadata({"title": "Политика", "author": "Мюррей Букчин", "topics": ["history"]},
+                         "https://t.me/c/539", "https://t.me/c")
+    assert meta["licenseurl"].endswith("by-sa/4.0/") and meta["subject"].endswith("history")
+    assert meta["description"].startswith("Аудиоверсия «Политика» — Мюррей Букчин.")

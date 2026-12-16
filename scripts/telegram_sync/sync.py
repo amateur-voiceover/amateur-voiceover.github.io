@@ -20,7 +20,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_update import SiteData  # noqa: E402
+from site_update import SiteData, ia_download_url, name_in_existing_item  # noqa: E402
 
 
 def audio_of(msg):
@@ -87,17 +87,63 @@ async def read_posts(client, channel, after_id, min_age, bot=False):
     return posts
 
 
+def _ia_keys(keys):
+    # Without keys the `ia configure` login on this computer is used.
+    return dict(access_key=keys[0], secret_key=keys[1]) if all(keys) else {}
+
+
+def place_in_existing_item(up, site, keys):
+    """Give the file a name that sorts after the item's own files (the
+    archive.org player orders by name), and point the episode at it."""
+    import internetarchive
+    if up["new_item"]:
+        return
+    item = internetarchive.get_item(up["ia_id"], **({"config": {"s3": {
+        "access": keys[0], "secret": keys[1]}}} if all(keys) else {}))
+    if not item.exists:
+        return
+    originals = [f for f in item.files if f.get("source") == "original"]
+    names = [f["name"] for f in originals]
+    title = (up.get("file_metadata") or {}).get("title")
+    earlier = [f["name"] for f in originals if f["name"] == up["filename"]
+               or (title and f.get("title") == title and f["name"].lower().endswith(".mp3"))]
+    name = earlier[0] if earlier else name_in_existing_item(names, up["filename"], up.get("name_title"),
+                                 up.get("author"), up.get("part"))
+    mp3s = sorted(n for n in names if n.lower().endswith(".mp3"))
+    if not earlier:  # (a file uploaded earlier keeps its place)
+        up["track"] = f"{len(mp3s) + 1:02d}"
+    if not earlier and mp3s and name <= mp3s[-1]:
+        site.report.append(f"  - проверить порядок файлов в https://archive.org/details/{up['ia_id']}"
+                           f" (новый файл «{name}» может встать не в конец)")
+    if name != up["filename"]:
+        up["filename"] = name
+        for e in site.episodes["episodes"]:
+            if e.get("guid") == up.get("guid"):
+                e["audio_url"] = ia_download_url(up["ia_id"], name)
+
+
 def ia_upload(up, path, keys):
     import internetarchive
     # checksum=True skips files already in the item, so re-runs are cheap.
-    kwargs = dict(checksum=True, retries=10, retries_sleep=30, verbose=True)
-    if all(keys):  # otherwise the `ia configure` login on this computer is used
-        kwargs.update(access_key=keys[0], secret_key=keys[1])
+    # Creating an item is tried once: archive.org answers 503 to suspected
+    # spam too, and retrying that looks even more like spam.
+    kwargs = dict(checksum=True, verbose=True, **_ia_keys(keys))
     if up["new_item"]:
         kwargs["metadata"] = up["metadata"]
+    else:
+        kwargs.update(retries=10, retries_sleep=30)
     responses = internetarchive.upload(up["ia_id"], files={up["filename"]: path}, **kwargs)
     for r in responses:
         r.raise_for_status()
+    meta = dict(up.get("file_metadata") or {})
+    if up.get("track"):
+        meta["track"] = up["track"]
+    if meta and responses:
+        try:
+            internetarchive.modify_metadata(up["ia_id"], metadata=meta,
+                                            target=f"files/{up['filename']}", **_ia_keys(keys))
+        except Exception as exc:  # the audio is in; the labels are cosmetic
+            print(f"Could not set file metadata on {up['filename']}: {exc}")
 
 
 async def main():
@@ -177,13 +223,16 @@ async def main():
                         print(f"#{msg.id} -> {up['ia_id']}/{up['filename']}")
                         if args.dry_run:
                             continue
+                        place_in_existing_item(up, site, keys)
+                        print(f"   as {up['filename']}")
                         path = await client.download_media(msg, file=os.path.join(tmp, f"{msg.id}{(msg.file.ext or '.mp3')}"))
                         ia_upload(up, path, keys)
                         os.remove(path)
                         if up["cover"] and msg.document and msg.document.thumbs:
                             thumb = await client.download_media(msg, file=os.path.join(tmp, "cover.jpg"), thumb=-1)
                             if thumb:
-                                ia_upload({**up, "filename": "cover.jpg", "new_item": False}, thumb, keys)
+                                ia_upload({**up, "filename": "cover.jpg", "new_item": False,
+                                           "file_metadata": None, "track": None}, thumb, keys)
                                 os.remove(thumb)
                 # Advance after each post, so a failure later keeps finished work.
                 site.state["last_message_id"] = max(post["msgs"][-1].id, int(site.state.get("last_message_id") or 0))
