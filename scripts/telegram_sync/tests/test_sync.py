@@ -253,3 +253,23 @@ def test_multi_part_without_start_is_excerpt_and_known_work_split(tmp_path):
     # Topic lists are separate objects, so the YAML has no &id001 anchors.
     site.save()
     assert "&id" not in open(site.paths["recordings"], encoding="utf-8").read()
+
+
+def test_new_items_mode_uploads_only_into_existing_items(tmp_path):
+    site = site_copy(tmp_path)
+    episodes_before = len(site.episodes["episodes"])
+    new_post = {"date": "2026-12-08T07:14:00+00:00", "caption": "эссе",
+                "audios": [{**audio(586, "О надежде на освобождение животных"), "performer": "Kenneth Diao"}]}
+    chapter = {"date": "2026-10-01T00:00:00+00:00", "caption": "",
+               "audios": [{**audio(559, "Путешествие по местам лишения Глава 10"),
+                           "performer": "Дилетантская Озвучка"}]}
+    assert site.plan_post(new_post, skip_new_items=True) == []
+    assert site.recs[0]["ia_id"] is None
+    ups = site.plan_post(chapter, skip_new_items=True)
+    assert [u["ia_id"] for u in ups] == ["dv-astashin-journey"] and not ups[0]["new_item"]
+    assert len(site.episodes["episodes"]) == episodes_before + 1
+    # Re-checking the same posts later changes and reports nothing.
+    site.report.clear()
+    assert site.plan_post(chapter, skip_new_items=True) == []
+    assert site.plan_post(new_post, skip_new_items=True) == []
+    assert site.report == []

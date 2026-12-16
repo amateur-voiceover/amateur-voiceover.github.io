@@ -121,8 +121,17 @@ async def main():
     # ia_paused: true in _data/telegram_sync.yml syncs the site only (for when
     # Internet Archive refuses uploads). Once it is set back to false, the next
     # run goes over the posts synced meanwhile again and uploads their audio.
-    skip_ia = bool(site.state.get("ia_paused")) and not args.upload_only
-    if args.upload_only:
+    # ia_paused: new_items uploads only into Internet Archive items that already
+    # exist (archive.org may refuse new items) and re-checks the paused posts
+    # on every run; already uploaded files are skipped without downloading.
+    paused = site.state.get("ia_paused")
+    skip_new_items = paused == "new_items" and not args.upload_only
+    skip_ia = paused is True and not args.upload_only
+    if skip_new_items:
+        site.state.setdefault("ia_backfill_from", after_id)
+        after_id = min(after_id, int(site.state["ia_backfill_from"]))
+        print(f"Internet Archive: existing items only, re-checking from #{after_id}")
+    elif args.upload_only:
         after_id = min(after_id, int(site.state.get("ia_backfill_from", after_id)))
         print(f"Upload only, from #{after_id}; site files stay unchanged")
     elif skip_ia:
@@ -133,6 +142,7 @@ async def main():
         print(f"Uploading audio of posts synced while Internet Archive was paused, from #{after_id}")
     keys = (os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY"))
     if not args.dry_run and not skip_ia and not args.upload_only and not all(keys):
+        # (skip_new_items still uploads, so it needs the keys too)
         sys.exit("IA_ACCESS_KEY and IA_SECRET_KEY are required")
 
     bot_token = os.environ.get("TG_BOT_TOKEN")
@@ -161,7 +171,7 @@ async def main():
                         }, ensure_ascii=False))
                 if audios:
                     post_data = {"date": post["date"], "caption": post["caption"], "audios": audios}
-                    uploads = site.plan_post(post_data, skip_ia=skip_ia)
+                    uploads = site.plan_post(post_data, skip_ia=skip_ia, skip_new_items=skip_new_items)
                     for up in uploads:
                         msg = by_id[up["msg_id"]]
                         print(f"#{msg.id} -> {up['ia_id']}/{up['filename']}")
@@ -176,10 +186,13 @@ async def main():
                                 ia_upload({**up, "filename": "cover.jpg", "new_item": False}, thumb, keys)
                                 os.remove(thumb)
                 # Advance after each post, so a failure later keeps finished work.
-                site.state["last_message_id"] = post["msgs"][-1].id
+                site.state["last_message_id"] = max(post["msgs"][-1].id, int(site.state.get("last_message_id") or 0))
                 if not args.dry_run and not args.upload_only:
                     site.save()
 
+    if site.report and skip_new_items:
+        site.report.insert(0, "_Internet Archive: загружаются только главы в уже существующие элементы "
+                              "(`ia_paused: new_items`). Новые записи пока только со ссылками на Telegram._\n")
     if site.report and skip_ia:
         site.report.insert(0, "_Internet Archive на паузе (`ia_paused` в `_data/telegram_sync.yml`): "
                               "в этих записях пока только ссылки на Telegram, без плеера и подкаста. "

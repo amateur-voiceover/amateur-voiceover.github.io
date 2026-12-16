@@ -98,12 +98,14 @@ class SiteData:
                 unknown.append("#" + tag)
         return topics, unknown
 
-    def plan_post(self, post, skip_ia=False):
+    def plan_post(self, post, skip_ia=False, skip_new_items=False):
         """Update the in-memory data for one post.
 
         With skip_ia the site gets the entry and its Telegram links only: no
         Internet Archive item, no podcast episode. A later run without skip_ia
-        over the same posts adds those.
+        over the same posts adds those. skip_new_items does the same only for
+        works that have no Internet Archive item yet, and still uploads new
+        chapters into existing items.
 
         Returns uploads: dicts with msg_id, ia_id, filename, new_item,
         metadata, and cover (True when the item needs the audio thumbnail
@@ -129,11 +131,14 @@ class SiteData:
             groups.setdefault(key, {"author": author, "work": work, "items": []})
             groups[key]["items"].append((audio, part))
 
+        post_changed = False
         for g in groups.values():
+            changed = False
             author, work, items = g["author"], g["work"], g["items"]
             first_url = self.post_url(items[0][0]["msg_id"])
             rec = find_recording(self.recs, author, work)
             checks = []
+            group_skip = skip_ia or (skip_new_items and not (rec and rec.get("ia_id")))
 
             if rec is None:
                 rid = make_id(author, work, {r["id"] for r in self.recs})
@@ -159,7 +164,7 @@ class SiteData:
                 rec.update({
                     "topics": list(topics),
                     "spotify": None,
-                    "ia_id": None if skip_ia else f"dv-{rid}",
+                    "ia_id": None if group_skip else f"dv-{rid}",
                     "cover": None,
                 })
                 if description:
@@ -169,6 +174,7 @@ class SiteData:
                     rec["chapters"] = []
                 self.recs.insert(0, rec)
                 self.new_pages.append(rid)
+                changed = True
                 new_item = True
                 checks.append(
                     f"тип угадан как `{rec['type']}`"
@@ -188,7 +194,7 @@ class SiteData:
                     + ", ".join(f"[пост]({self.post_url(a['msg_id'])})" for a, _ in items))
                 continue
             else:
-                new_item = not rec.get("ia_id") and not skip_ia
+                new_item = not rec.get("ia_id") and not group_skip
                 if new_item:
                     rec["ia_id"] = f"dv-{rec['id']}"
                 for t in topics:
@@ -203,9 +209,13 @@ class SiteData:
                     rec.setdefault("chapters", [])
                     if not any(c.get("url") == url for c in rec["chapters"]):
                         rec["chapters"].append({"title": part or work, "url": url})
-                if skip_ia:
+                        changed = True
+                if group_skip:
                     continue
+                if any(e.get("guid") == url for e in self.episodes["episodes"]):
+                    continue  # uploaded on an earlier run
                 filename = ia_filename(audio["msg_id"], audio.get("title"), audio.get("ext"))
+                changed = True
                 uploads.append({
                     "msg_id": audio["msg_id"],
                     "ia_id": rec["ia_id"],
@@ -231,9 +241,11 @@ class SiteData:
             lines = [f"- {headline}: " + ", ".join(
                 f"[{part or 'файл'}]({self.post_url(a['msg_id'])})" for a, part in items)]
             lines += [f"  - проверить: {c}" for c in checks]
-            self.report += lines
+            if changed:  # re-checked posts with nothing new stay out of the report
+                self.report += lines
+                post_changed = True
 
-        if unknown_tags:
+        if unknown_tags and post_changed:
             self.report.append(
                 "- Хэштеги без тега на сайте: " + ", ".join(sorted(set(unknown_tags)))
                 + " (добавь их в `_data/telegram_hashtags.yml`)")
