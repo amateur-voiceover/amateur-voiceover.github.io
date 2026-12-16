@@ -17,6 +17,7 @@ import asyncio
 import os
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -138,12 +139,30 @@ def ia_upload(up, path, keys):
     meta = dict(up.get("file_metadata") or {})
     if up.get("track"):
         meta["track"] = up["track"]
-    if meta and responses:
-        try:
-            internetarchive.modify_metadata(up["ia_id"], metadata=meta,
-                                            target=f"files/{up['filename']}", **_ia_keys(keys))
-        except Exception as exc:  # the audio is in; the labels are cosmetic
-            print(f"Could not set file metadata on {up['filename']}: {exc}")
+    if meta:
+        FILE_METADATA.append((up["ia_id"], up["filename"], meta))
+
+
+# Title, author and track per uploaded file, set at the end of the run:
+# archive.org only accepts them once the upload task has put the file in place.
+FILE_METADATA = []
+
+
+def set_file_metadata(keys, tries=20, wait=30):
+    import internetarchive
+    for ident, name, meta in FILE_METADATA:
+        for _ in range(tries):
+            try:
+                r = internetarchive.modify_metadata(ident, metadata=meta, target=f"files/{name}",
+                                                    **_ia_keys(keys))
+                if r.status_code == 200 or "no changes" in r.text:
+                    break
+                print(f"File metadata for {name} not accepted yet: {r.status_code}")
+            except Exception as exc:
+                print(f"File metadata for {name}: {exc}")
+            time.sleep(wait)
+        else:  # the audio is in; the labels are cosmetic
+            print(f"Gave up setting file metadata on {ident}/{name}")
 
 
 async def main():
@@ -238,6 +257,9 @@ async def main():
                 site.state["last_message_id"] = max(post["msgs"][-1].id, int(site.state.get("last_message_id") or 0))
                 if not args.dry_run and not args.upload_only:
                     site.save()
+
+    if FILE_METADATA and not args.dry_run:
+        set_file_metadata(keys)
 
     if site.report and skip_new_items:
         site.report.insert(0, "_Internet Archive: загружаются только главы в уже существующие элементы "
