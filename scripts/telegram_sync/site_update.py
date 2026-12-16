@@ -136,7 +136,8 @@ class SiteData:
             changed = False
             author, work, items = g["author"], g["work"], g["items"]
             first_url = self.post_url(items[0][0]["msg_id"])
-            rec = find_recording(self.recs, author, work)
+            rec = find_recording(self.recs, author, work,
+                                 [self.post_url(a["msg_id"]) for a, _ in items])
             checks = []
             group_skip = skip_ia or (skip_new_items and not (rec and rec.get("ia_id")))
 

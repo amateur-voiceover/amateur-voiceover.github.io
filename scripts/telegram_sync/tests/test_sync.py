@@ -273,3 +273,14 @@ def test_new_items_mode_uploads_only_into_existing_items(tmp_path):
     assert site.plan_post(chapter, skip_new_items=True) == []
     assert site.plan_post(new_post, skip_new_items=True) == []
     assert site.report == []
+
+
+def test_recording_edited_on_site_is_still_found_by_its_posts(tmp_path):
+    site = site_copy(tmp_path)
+    post = {"date": "2026-11-02T00:00:00+00:00", "caption": "",
+            "audios": [{**audio(578, "Хакерский манифест – Абстракция"), "performer": "антитруд."}]}
+    site.plan_post(post, skip_ia=True)
+    site.recs[0]["author"] = "Маккензи Уорк"  # corrected by hand later
+    before = len(site.recs)
+    site.plan_post(post, skip_new_items=True)
+    assert len(site.recs) == before
