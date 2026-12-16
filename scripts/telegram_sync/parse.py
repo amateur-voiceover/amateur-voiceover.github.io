@@ -135,8 +135,17 @@ def make_id(author, work, taken):
     return rid
 
 
-def find_recording(recordings, author, work):
-    """Existing recording with the same work title (and author, if both known)."""
+def find_recording(recordings, author, work, urls=()):
+    """Existing recording for these posts: one that already links to any of
+    them (so later edits on the site, like a corrected author, don't make a
+    duplicate), else one with the same work title (and author, if both known)."""
+    urls = set(urls)
+    if urls:
+        for rec in recordings:
+            linked = {rec.get("url")} | {c.get("url") for c in rec.get("chapters") or []}
+            linked |= {p.get("url") for c in rec.get("chapters") or [] for p in c.get("parts") or []}
+            if linked & urls:
+                return rec
     w = normalize(work)
     if not w:
         return None
